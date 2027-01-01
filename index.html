@@ -1,0 +1,2771 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="theme-color" content="#F6F8FA" id="meta-theme-color" />
+  <title>VegFit Pro — Strength & 3-Meal Indian Pure Veg</title>
+
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS & THEME SYSTEM (WARM LIGHT DEFAULT + SLEEK DARK MODE)
+       ========================================================================= */
+    :root[data-theme="light"] {
+      --bg-outer: #E8EEF5;
+      --bg-app: #F6F8FA;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F1F5F9;
+      --bg-input: #F8FAFC;
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --primary: #059669;
+      --primary-hover: #047857;
+      --primary-soft: #ECFDF5;
+      --primary-text: #065F46;
+      --amber: #D97706;
+      --amber-soft: #FFFBEB;
+      --blue: #2563EB;
+      --blue-soft: #EFF6FF;
+      --rose: #E11D48;
+      --rose-soft: #FFF1F2;
+      --purple: #7C3AED;
+      --purple-soft: #F5F3FF;
+      --ring-track: #E2E8F0;
+      --nav-bg: rgba(255, 255, 255, 0.92);
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
+      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -2px rgba(15, 23, 42, 0.04);
+      --shadow-shell: 0 24px 60px -12px rgba(15, 23, 42, 0.14);
+    }
+
+    :root[data-theme="dark"] {
+      --bg-outer: #050914;
+      --bg-app: #0B1120;
+      --bg-card: #141E33;
+      --bg-subtle: #1C2942;
+      --bg-input: #0F172A;
+      --text-primary: #F1F5F9;
+      --text-secondary: #94A3B8;
+      --text-muted: #64748B;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --primary: #10B981;
+      --primary-hover: #059669;
+      --primary-soft: rgba(16, 185, 129, 0.14);
+      --primary-text: #34D399;
+      --amber: #F59E0B;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --blue: #3B82F6;
+      --blue-soft: rgba(59, 130, 246, 0.15);
+      --rose: #FB7185;
+      --rose-soft: rgba(251, 113, 133, 0.14);
+      --purple: #A78BFA;
+      --purple-soft: rgba(167, 139, 250, 0.15);
+      --ring-track: rgba(255, 255, 255, 0.08);
+      --nav-bg: rgba(20, 30, 51, 0.92);
+      --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 12px 30px -6px rgba(0, 0, 0, 0.45);
+      --shadow-shell: 0 24px 70px -12px rgba(0, 0, 0, 0.65);
+    }
+
+    /* =========================================================================
+       2. RESET, BASE TYPOGRAPHY & APP SHELL
+       ========================================================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-outer);
+      color: var(--text-primary);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      padding: 0;
+    }
+
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    .app-viewport {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      background-color: var(--bg-outer);
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100vh;
+      background-color: var(--bg-app);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      box-shadow: var(--shadow-shell);
+      border-left: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+    }
+
+    @media (max-width: 480px) {
+      .app-shell {
+        border: none;
+        box-shadow: none;
+      }
+    }
+
+    /* =========================================================================
+       3. STICKY HEADER & BOTTOM NAVIGATION
+       ========================================================================= */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background-color: var(--nav-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #059669, #10B981);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.28);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin: 0;
+      line-height: 1.1;
+    }
+
+    .brand-title span { color: var(--primary); }
+
+    .brand-sub {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .streak-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background-color: var(--amber-soft);
+      color: var(--amber);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background-color: var(--bg-subtle);
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.15s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .icon-btn:active { transform: scale(0.93); }
+    .icon-btn:hover { color: var(--text-primary); }
+
+    /* Main Scroll Area */
+    .main-content {
+      flex: 1;
+      padding: 16px 16px 110px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .tab-panel { display: none; flex-direction: column; gap: 16px; animation: fadeUp 0.22s ease; }
+    .tab-panel.active { display: flex; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Fixed Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      background-color: var(--nav-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-top: 1px solid var(--border);
+      padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      z-index: 40;
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 6px 4px;
+      border-radius: 14px;
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 600;
+      transition: color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .nav-item.active {
+      color: var(--primary);
+      background-color: var(--primary-soft);
+    }
+
+    .nav-item svg { width: 21px; height: 21px; }
+
+    /* =========================================================================
+       4. CARDS, BUTTONS, INPUTS, BADGES & UTILITY COMPONENTS
+       ========================================================================= */
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+
+    .card-sub {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin: 2px 0 0;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 14px;
+      border-radius: 13px;
+      font-size: 13px;
+      font-weight: 700;
+      transition: transform 0.14s ease, background-color 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn:active { transform: scale(0.96); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.22);
+    }
+    .btn-primary:hover { background-color: var(--primary-hover); }
+
+    .btn-soft {
+      background-color: var(--primary-soft);
+      color: var(--primary-text);
+    }
+
+    .btn-subtle {
+      background-color: var(--bg-subtle);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+    }
+
+    .btn-danger {
+      background-color: var(--rose-soft);
+      color: var(--rose);
+      border: 1px solid rgba(225, 29, 72, 0.2);
+    }
+
+    .btn-sm {
+      padding: 7px 11px;
+      font-size: 12px;
+      border-radius: 10px;
+    }
+
+    .btn-xs {
+      padding: 6px 10px;
+      font-size: 11px;
+      border-radius: 9px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .badge-green { background-color: var(--primary-soft); color: var(--primary-text); }
+    .badge-amber { background-color: var(--amber-soft); color: var(--amber); }
+    .badge-blue { background-color: var(--blue-soft); color: var(--blue); }
+    .badge-purple { background-color: var(--purple-soft); color: var(--purple); }
+    .badge-neutral { background-color: var(--bg-subtle); color: var(--text-secondary); }
+
+    .field-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 5px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-input);
+      color: var(--text-primary);
+      font-size: 13px;
+      font-weight: 600;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    /* Horizontal Scroll Strips */
+    .h-scroll {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .h-scroll::-webkit-scrollbar { display: none; }
+
+    .pill-btn {
+      flex-shrink: 0;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      transition: all 0.18s ease;
+    }
+
+    .pill-btn.active {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+      box-shadow: 0 3px 10px rgba(5, 150, 105, 0.22);
+    }
+
+    /* =========================================================================
+       5. DASHBOARD RINGS, BARS & CHECKLISTS
+       ========================================================================= */
+    .rings-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .ring-box {
+      background-color: var(--bg-subtle);
+      border-radius: 16px;
+      padding: 14px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .ring-wrap {
+      position: relative;
+      width: 104px;
+      height: 104px;
+    }
+
+    .ring-svg { width: 104px; height: 104px; transform: rotate(-90deg); }
+    .ring-track { fill: none; stroke: var(--ring-track); stroke-width: 9; }
+    .ring-fill {
+      fill: none;
+      stroke-width: 9;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .ring-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ring-val { font-size: 19px; font-weight: 800; line-height: 1.05; }
+    .ring-unit { font-size: 10px; font-weight: 600; color: var(--text-secondary); margin-top: 2px; }
+    .ring-label { font-size: 12px; font-weight: 700; margin-top: 8px; }
+    .ring-rem { font-size: 11px; color: var(--text-secondary); margin-top: 2px; }
+
+    .macro-bars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .mbar-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    .progress-track {
+      height: 7px;
+      border-radius: 999px;
+      background-color: var(--ring-track);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Quick 3-Meal Checklist Row */
+    .quick-meal-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px;
+      border-radius: 15px;
+      background-color: var(--bg-subtle);
+      border: 1px solid transparent;
+      transition: border-color 0.2s ease, opacity 0.2s ease;
+    }
+
+    .quick-meal-row.eaten {
+      border-color: rgba(5, 150, 105, 0.25);
+      opacity: 0.78;
+    }
+
+    .check-circle {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      border: 2px solid var(--border-strong);
+      background-color: var(--bg-card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: transparent;
+      transition: all 0.2s ease;
+    }
+
+    .check-circle.checked {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    /* =========================================================================
+       6. DIET CARDS & STICKY SUMMARY
+       ========================================================================= */
+    .diet-summary-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      border-radius: 15px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      font-size: 12px;
+    }
+
+    .meal-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: border-color 0.2s ease;
+    }
+
+    .meal-card.eaten { border-color: var(--primary); }
+
+    .macro-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .macro-chip {
+      padding: 5px 9px;
+      border-radius: 9px;
+      font-size: 11px;
+      font-weight: 700;
+      background-color: var(--bg-subtle);
+      color: var(--text-secondary);
+    }
+
+    .macro-chip.pro { background-color: var(--amber-soft); color: var(--amber); }
+    .macro-chip.cal { background-color: var(--primary-soft); color: var(--primary-text); }
+
+    .meal-actions {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    /* =========================================================================
+       7. WORKOUT SPLIT, SET LOGGER & FLOATING REST TIMER
+       ========================================================================= */
+    .seg-toggle {
+      display: inline-flex;
+      background-color: var(--bg-subtle);
+      padding: 3px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+    }
+
+    .seg-btn {
+      padding: 5px 11px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      transition: all 0.18s ease;
+    }
+
+    .seg-btn.active {
+      background-color: var(--bg-card);
+      color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .set-table {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .set-row {
+      display: grid;
+      grid-template-columns: 36px 1fr 1fr 38px;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .set-row.head {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .set-input {
+      width: 100%;
+      padding: 8px 6px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-input);
+      color: var(--text-primary);
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+      outline: none;
+    }
+
+    .set-input:focus { border-color: var(--primary); }
+
+    .set-check-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background-color: var(--bg-subtle);
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.18s ease;
+    }
+
+    .set-check-btn.done {
+      background-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    /* Floating Rest Timer */
+    .rest-timer-float {
+      position: fixed;
+      bottom: 72px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 24px);
+      max-width: 456px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      padding: 10px 12px;
+      box-shadow: var(--shadow-md);
+      z-index: 35;
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .rest-timer-float.visible { display: flex; }
+
+    /* =========================================================================
+       8. PROGRESS CHARTS & MODALS (BOTTOM-SHEET)
+       ========================================================================= */
+    .stats-3col {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .stat-tile {
+      background-color: var(--bg-subtle);
+      border-radius: 14px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .stat-tile-val { font-size: 16px; font-weight: 800; }
+    .stat-tile-lbl { font-size: 10px; font-weight: 600; color: var(--text-secondary); margin-top: 2px; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .col-span-2 { grid-column: span 2; }
+
+    /* Accessible Bottom-Sheet Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      z-index: 60;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    @media (min-width: 520px) {
+      .modal-backdrop { align-items: center; }
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 456px;
+      max-height: 85vh;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      animation: sheetIn 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes sheetIn {
+      from { opacity: 0; transform: translateY(24px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal-head {
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .modal-body {
+      padding: 16px 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .modal-foot {
+      padding: 12px 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    /* Toast Stack */
+    .toast-stack {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 32px);
+      max-width: 420px;
+      z-index: 80;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .toast {
+      padding: 11px 16px;
+      border-radius: 14px;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+      animation: toastIn 0.22s ease;
+    }
+
+    .toast-success { background-color: #059669; color: #FFFFFF; }
+    .toast-info { background-color: #1E293B; color: #FFFFFF; }
+    .toast-warn { background-color: #D97706; color: #FFFFFF; }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Toast Container -->
+  <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
+
+  <div class="app-viewport">
+    <div class="app-shell">
+
+      <!-- =================================================================
+           STICKY TOP HEADER
+           ================================================================= -->
+      <header class="top-header">
+        <div class="brand-row">
+          <div class="brand-logo" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+            </svg>
+          </div>
+          <div>
+            <h1 class="brand-title">VegFit <span>Pro</span></h1>
+            <div id="header-greeting" class="brand-sub">Good Morning • Loading...</div>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <div class="streak-pill tabular" title="Daily Consistency Streak">
+            <span>🔥</span>
+            <span id="streak-count">1d</span>
+          </div>
+          <button id="theme-btn" class="icon-btn" onclick="toggleTheme()" aria-label="Toggle Light/Dark Theme"></button>
+        </div>
+      </header>
+
+      <!-- =================================================================
+           MAIN SCROLLABLE CONTENT
+           ================================================================= -->
+      <main class="main-content">
+
+        <!-- ===============================================================
+             TAB 1: TODAY (DASHBOARD)
+             =============================================================== -->
+        <section id="panel-today" class="tab-panel active">
+
+          <!-- Hero Macro Card -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Daily Nutrition</h2>
+                <p id="dash-goal-sub" class="card-sub">Fat Loss • Strictly 3 Pure Veg Meals</p>
+              </div>
+              <span class="badge badge-green">3 Meals Only</span>
+            </div>
+
+            <!-- Dual SVG Circular Progress Rings -->
+            <div class="rings-grid">
+              <!-- Calories Ring -->
+              <div class="ring-box">
+                <div class="ring-wrap">
+                  <svg class="ring-svg" viewBox="0 0 100 100">
+                    <circle class="ring-track" cx="50" cy="50" r="41"></circle>
+                    <circle id="ring-cal-fill" class="ring-fill" cx="50" cy="50" r="41" stroke="var(--primary)" stroke-dasharray="257.61" stroke-dashoffset="257.61"></circle>
+                  </svg>
+                  <div class="ring-center tabular">
+                    <span id="dash-cal-eaten" class="ring-val">0</span>
+                    <span id="dash-cal-target" class="ring-unit">/ 1950 kcal</span>
+                  </div>
+                </div>
+                <div class="ring-label">Calories</div>
+                <div id="dash-cal-rem" class="ring-rem tabular">1950 left</div>
+              </div>
+
+              <!-- Protein Ring -->
+              <div class="ring-box">
+                <div class="ring-wrap">
+                  <svg class="ring-svg" viewBox="0 0 100 100">
+                    <circle class="ring-track" cx="50" cy="50" r="41"></circle>
+                    <circle id="ring-pro-fill" class="ring-fill" cx="50" cy="50" r="41" stroke="var(--amber)" stroke-dasharray="257.61" stroke-dashoffset="257.61"></circle>
+                  </svg>
+                  <div class="ring-center tabular">
+                    <span id="dash-pro-eaten" class="ring-val" style="color: var(--amber);">0g</span>
+                    <span id="dash-pro-target" class="ring-unit">/ 115g</span>
+                  </div>
+                </div>
+                <div class="ring-label">Protein</div>
+                <div id="dash-pro-rem" class="ring-rem tabular">115g left</div>
+              </div>
+            </div>
+
+            <!-- 3 Horizontal Bars: Carbs, Fats, Fiber -->
+            <div class="macro-bars tabular">
+              <div>
+                <div class="mbar-top">
+                  <span style="color: var(--text-secondary);">Carbs</span>
+                  <span id="dash-carbs-txt">0/210g</span>
+                </div>
+                <div class="progress-track">
+                  <div id="dash-carbs-bar" class="progress-fill" style="width: 0%; background-color: var(--blue);"></div>
+                </div>
+              </div>
+              <div>
+                <div class="mbar-top">
+                  <span style="color: var(--text-secondary);">Fats</span>
+                  <span id="dash-fats-txt">0/55g</span>
+                </div>
+                <div class="progress-track">
+                  <div id="dash-fats-bar" class="progress-fill" style="width: 0%; background-color: var(--rose);"></div>
+                </div>
+              </div>
+              <div>
+                <div class="mbar-top">
+                  <span style="color: var(--text-secondary);">Fiber</span>
+                  <span id="dash-fiber-txt">0/35g</span>
+                </div>
+                <div class="progress-track">
+                  <div id="dash-fiber-bar" class="progress-fill" style="width: 0%; background-color: var(--purple);"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick 3-Meal Checklist Card -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Today's 3 Meals</h2>
+                <p class="card-sub">Tap circle to mark eaten</p>
+              </div>
+              <button class="btn btn-soft btn-xs" onclick="switchTab('diet')">Open Diet &rarr;</button>
+            </div>
+            <div id="dash-meals-list" style="display: flex; flex-direction: column; gap: 9px;"></div>
+          </div>
+
+          <!-- Today's Workout Summary Card -->
+          <div class="card">
+            <div class="card-header" style="margin-bottom: 10px;">
+              <div>
+                <div style="display: flex; align-items: center; gap: 6px; margin-bottom: 4px;">
+                  <span id="dash-wk-day" class="badge badge-blue">Today's Split</span>
+                  <span id="dash-wk-eq" class="badge badge-neutral">Gym</span>
+                </div>
+                <h2 id="dash-wk-title" class="card-title">Push (Chest, Shoulders, Triceps)</h2>
+              </div>
+              <button class="btn btn-primary btn-sm" onclick="switchTab('workout')">Go to Workout</button>
+            </div>
+            <div style="display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; margin-bottom: 6px;">
+              <span style="color: var(--text-secondary);">Session Progress</span>
+              <span id="dash-wk-pct" class="tabular" style="color: var(--blue);">0%</span>
+            </div>
+            <div class="progress-track">
+              <div id="dash-wk-bar" class="progress-fill" style="width: 0%; background-color: var(--blue);"></div>
+            </div>
+          </div>
+
+          <!-- Interactive Hydration Tracker -->
+          <div class="card">
+            <div class="card-header" style="margin-bottom: 10px;">
+              <div style="display: flex; align-items: center; gap: 10px;">
+                <div style="width: 38px; height: 38px; border-radius: 12px; background-color: var(--blue-soft); color: var(--blue); display: flex; align-items: center; justify-content: center;">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+                  </svg>
+                </div>
+                <div>
+                  <h2 class="card-title">Hydration</h2>
+                  <p id="dash-water-sub" class="card-sub tabular">0.00L / 3.00L (0 / 12 glasses)</p>
+                </div>
+              </div>
+              <div style="display: flex; gap: 6px;">
+                <button class="btn btn-subtle btn-sm" onclick="updateWater(-250)" aria-label="Remove 250ml">-</button>
+                <button class="btn btn-sm" style="background-color: var(--blue); color: #FFF;" onclick="updateWater(250)">+250ml</button>
+              </div>
+            </div>
+            <div class="progress-track" style="height: 9px;">
+              <div id="dash-water-bar" class="progress-fill" style="width: 0%; background-color: var(--blue);"></div>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- ===============================================================
+             TAB 2: DIET (STRICTLY 3 MEALS: BREAKFAST, LUNCH, DINNER)
+             =============================================================== -->
+        <section id="panel-diet" class="tab-panel">
+          <div>
+            <h2 style="font-size: 20px; font-weight: 800; margin: 0;">Indian Pure Veg Diet</h2>
+            <p class="card-sub">Strictly 3 balanced meals: Breakfast, Lunch & Dinner</p>
+          </div>
+
+          <!-- Filter Pills -->
+          <div id="diet-filters" class="h-scroll">
+            <button class="pill-btn active" onclick="setDietFilter('All')">All Pure Veg</button>
+            <button class="pill-btn" onclick="setDietFilter('High-Protein')">High-Protein</button>
+            <button class="pill-btn" onclick="setDietFilter('Quick/Budget')">Quick / Budget</button>
+            <button class="pill-btn" onclick="setDietFilter('Vegan')">Vegan (No Dairy)</button>
+          </div>
+
+          <!-- Smart Action Bar -->
+          <div class="grid-2">
+            <button class="btn btn-subtle" onclick="smartShuffleDay()">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+              Smart Shuffle Day
+            </button>
+            <button class="btn btn-primary" onclick="openAIDietModal()">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+              AI Generate Plan
+            </button>
+          </div>
+
+          <!-- Daily 3-Meal Total Bar -->
+          <div class="diet-summary-bar tabular">
+            <div>
+              <div style="font-size: 11px; color: var(--text-secondary); font-weight: 600;">Planned (3 Meals)</div>
+              <div id="diet-planned-txt" style="font-weight: 800; margin-top: 2px;">0 kcal • 0g Pro</div>
+            </div>
+            <div style="text-align: right;">
+              <div style="font-size: 11px; color: var(--text-secondary); font-weight: 600;">Eaten Today</div>
+              <div id="diet-eaten-txt" style="font-weight: 800; color: var(--primary); margin-top: 2px;">0 kcal • 0g Pro</div>
+            </div>
+          </div>
+
+          <!-- Strictly 3 Meal Cards Container -->
+          <div id="diet-cards-list" style="display: flex; flex-direction: column; gap: 14px;"></div>
+        </section>
+
+        <!-- ===============================================================
+             TAB 3: WORKOUT (6-DAY STRENGTH SPLIT + SUNDAY RECOVERY)
+             =============================================================== -->
+        <section id="panel-workout" class="tab-panel" style="padding-bottom: 72px;">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px;">
+            <div>
+              <h2 style="font-size: 20px; font-weight: 800; margin: 0;">Workout Split</h2>
+              <p id="wk-split-sub" class="card-sub">Mon • Push (Chest, Shoulders, Triceps)</p>
+            </div>
+            <div class="seg-toggle">
+              <button id="eq-gym" class="seg-btn active" onclick="setEquipment('Gym')">Gym</button>
+              <button id="eq-home" class="seg-btn" onclick="setEquipment('Home')">Home</button>
+            </div>
+          </div>
+
+          <!-- 7-Day Selector Strip -->
+          <div id="wk-day-strip" class="h-scroll"></div>
+
+          <!-- Action Row -->
+          <div style="display: flex; gap: 8px;">
+            <button class="btn btn-subtle btn-sm" style="flex: 1;" onclick="openCustomExerciseModal()">+ Custom Exercise</button>
+            <button id="btn-ai-wk" class="btn btn-soft btn-sm" style="flex: 1;" onclick="smartOrAIRandomizeWorkout()">✨ Smart / AI Shuffle</button>
+          </div>
+
+          <!-- Auto-Timer Toggle -->
+          <label style="display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; border-radius: 14px; background-color: var(--bg-card); border: 1px solid var(--border); font-size: 12px; font-weight: 600; cursor: pointer;">
+            <span>Auto-start Rest Timer when set is checked</span>
+            <input id="auto-timer-toggle" type="checkbox" onchange="toggleAutoTimer(this.checked)" style="width: 17px; height: 17px; accent-color: var(--primary);" />
+          </label>
+
+          <!-- Exercise Cards List -->
+          <div id="wk-exercises-list" style="display: flex; flex-direction: column; gap: 14px;"></div>
+        </section>
+
+        <!-- ===============================================================
+             TAB 4: PROGRESS & PROFILE
+             =============================================================== -->
+        <section id="panel-progress" class="tab-panel">
+          <div>
+            <h2 style="font-size: 20px; font-weight: 800; margin: 0;">Progress & Profile</h2>
+            <p class="card-sub">Mifflin-St Jeor calculator, weight trends & backup</p>
+          </div>
+
+          <!-- Weight Progress Tracker Card -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Weight Progress</h3>
+                <p class="card-sub">Track body weight toward your goal</p>
+              </div>
+              <span id="wt-goal-badge" class="badge badge-green tabular">Goal: 70 kg</span>
+            </div>
+
+            <div class="stats-3col tabular" style="margin-bottom: 14px;">
+              <div class="stat-tile">
+                <div id="wt-stat-cur" class="stat-tile-val">78.0 kg</div>
+                <div class="stat-tile-lbl">Current</div>
+              </div>
+              <div class="stat-tile">
+                <div id="wt-stat-chg" class="stat-tile-val" style="color: var(--primary);">-1.4 kg</div>
+                <div class="stat-tile-lbl">Change</div>
+              </div>
+              <div class="stat-tile">
+                <div id="wt-stat-rem" class="stat-tile-val" style="color: var(--amber);">8.0 kg</div>
+                <div class="stat-tile-lbl">To Goal</div>
+              </div>
+            </div>
+
+            <!-- SVG Weight Line Chart -->
+            <div id="wt-chart-wrap" style="margin-bottom: 14px;"></div>
+
+            <!-- Quick Entry Form -->
+            <div style="display: flex; gap: 8px; margin-bottom: 10px;">
+              <input id="wt-input-val" type="number" step="0.1" placeholder="Weight (kg)" class="input" style="flex: 1;" />
+              <input id="wt-input-date" type="date" class="input" style="flex: 1.1;" />
+              <button class="btn btn-primary btn-sm" onclick="addWeightEntry()">Add</button>
+            </div>
+
+            <!-- Recent Entries with Delete -->
+            <div id="wt-recent-list" style="display: flex; flex-direction: column; gap: 6px;"></div>
+          </div>
+
+          <!-- 7-Day Consistency Mini-Chart -->
+          <div class="card">
+            <div class="card-header" style="margin-bottom: 12px;">
+              <div>
+                <h3 class="card-title">7-Day Consistency</h3>
+                <p class="card-sub">Calorie adherence & completed workouts</p>
+              </div>
+            </div>
+            <div id="consistency-chart" style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; text-align: center;"></div>
+          </div>
+
+          <!-- Personal Profile & Macro Calculator -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Profile & Macro Calculator</h3>
+                <p class="card-sub">Mifflin-St Jeor Equation</p>
+              </div>
+            </div>
+
+            <div class="grid-2" style="margin-bottom: 12px;">
+              <div class="col-span-2">
+                <label class="field-label">Name (Optional)</label>
+                <input id="p-name" type="text" class="input" placeholder="e.g., Aarav" />
+              </div>
+              <div>
+                <label class="field-label">Age</label>
+                <input id="p-age" type="number" class="input" />
+              </div>
+              <div>
+                <label class="field-label">Gender</label>
+                <select id="p-gender" class="input">
+                  <option value="male">Male</option>
+                  <option value="female">Female</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label">Height (cm)</label>
+                <input id="p-height" type="number" class="input" />
+              </div>
+              <div>
+                <label class="field-label">Current Wt (kg)</label>
+                <input id="p-weight" type="number" step="0.1" class="input" />
+              </div>
+              <div>
+                <label class="field-label">Target Wt (kg)</label>
+                <input id="p-target-wt" type="number" step="0.1" class="input" />
+              </div>
+              <div>
+                <label class="field-label">Goal</label>
+                <select id="p-goal" class="input">
+                  <option value="Fat Loss">Fat Loss</option>
+                  <option value="Body Recomposition">Body Recomp</option>
+                  <option value="Muscle Gain">Muscle Gain</option>
+                </select>
+              </div>
+              <div class="col-span-2">
+                <label class="field-label">Activity Level</label>
+                <select id="p-activity" class="input">
+                  <option value="1.2">Sedentary (Desk Job)</option>
+                  <option value="1.375">Lightly Active (1-3 days/wk)</option>
+                  <option value="1.55">Moderately Active (4-5 days/wk)</option>
+                  <option value="1.725">Very Active (6-7 days/wk)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Calculated Preview Box -->
+            <div id="calc-preview-box" class="tabular" style="padding: 12px; border-radius: 14px; background-color: var(--bg-subtle); margin-bottom: 12px; font-size: 12px;"></div>
+
+            <button class="btn btn-primary" style="width: 100%; margin-bottom: 14px;" onclick="applyCalculatedTargets()">Apply Calculated Targets</button>
+
+            <!-- Manual Target Override -->
+            <div style="border-top: 1px solid var(--border); padding-top: 12px;">
+              <div class="field-label" style="margin-bottom: 8px;">Manual Daily Targets Override</div>
+              <div class="grid-2" style="margin-bottom: 10px;">
+                <div>
+                  <label class="field-label">Calories (kcal)</label>
+                  <input id="t-cal" type="number" class="input" />
+                </div>
+                <div>
+                  <label class="field-label">Protein (g)</label>
+                  <input id="t-pro" type="number" class="input" />
+                </div>
+                <div>
+                  <label class="field-label">Carbs (g)</label>
+                  <input id="t-carbs" type="number" class="input" />
+                </div>
+                <div>
+                  <label class="field-label">Fats (g)</label>
+                  <input id="t-fats" type="number" class="input" />
+                </div>
+              </div>
+              <button class="btn btn-subtle btn-sm" style="width: 100%;" onclick="saveManualTargets()">Save Manual Targets</button>
+            </div>
+          </div>
+
+          <!-- Settings & Backup Card -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Settings & Backup</h3>
+                <p class="card-sub">Local-first storage & portable JSON backup</p>
+              </div>
+            </div>
+
+            <div style="margin-bottom: 14px;">
+              <label class="field-label">Optional Gemini API Key (For Self-Hosted Use)</label>
+              <div style="display: flex; gap: 8px;">
+                <input id="api-key-input" type="password" class="input" placeholder="Leave blank inside Canvas" style="flex: 1;" />
+                <button class="btn btn-subtle btn-sm" onclick="saveApiKey()">Save</button>
+              </div>
+              <p class="card-sub" style="font-size: 11px; margin-top: 4px;">Stored only in your browser's localStorage.</p>
+            </div>
+
+            <div class="grid-2" style="margin-bottom: 10px;">
+              <button class="btn btn-subtle btn-sm" onclick="exportBackup()">Export JSON Backup</button>
+              <label class="btn btn-subtle btn-sm" style="cursor: pointer;">
+                Import JSON Backup
+                <input type="file" accept=".json" onchange="importBackup(event)" style="display: none;" />
+              </label>
+            </div>
+
+            <button class="btn btn-danger btn-sm" style="width: 100%;" onclick="openConfirmResetModal()">Reset Today's Logs</button>
+          </div>
+        </section>
+
+      </main>
+
+      <!-- =================================================================
+           FLOATING REST TIMER BAR (WORKOUT TAB)
+           ================================================================= -->
+      <div id="rest-timer-float" class="rest-timer-float">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <span id="timer-display" class="tabular" style="font-size: 18px; font-weight: 800; color: var(--primary); min-width: 52px;">01:00</span>
+            <div style="display: flex; gap: 4px;">
+              <button class="btn btn-subtle btn-xs" onclick="setTimerPreset(30)">30s</button>
+              <button class="btn btn-subtle btn-xs" onclick="setTimerPreset(45)">45s</button>
+              <button class="btn btn-subtle btn-xs" onclick="setTimerPreset(60)">60s</button>
+              <button class="btn btn-subtle btn-xs" onclick="setTimerPreset(90)">90s</button>
+              <button class="btn btn-soft btn-xs" onclick="addTimerSec(15)">+15s</button>
+            </div>
+          </div>
+          <div style="display: flex; gap: 5px;">
+            <button id="timer-toggle" class="btn btn-primary btn-xs" onclick="toggleTimer()">Start</button>
+            <button class="btn btn-subtle btn-xs" onclick="resetTimer()" aria-label="Reset Timer">↺</button>
+          </div>
+        </div>
+        <div class="progress-track" style="height: 4px;">
+          <div id="timer-bar" class="progress-fill" style="width: 100%; background-color: var(--primary);"></div>
+        </div>
+      </div>
+
+      <!-- =================================================================
+           FIXED 4-TAB BOTTOM NAVIGATION
+           ================================================================= -->
+      <nav class="bottom-nav" aria-label="Main Navigation">
+        <button id="nav-today" class="nav-item active" onclick="switchTab('today')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <span>Today</span>
+        </button>
+        <button id="nav-diet" class="nav-item" onclick="switchTab('diet')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+          <span>Diet</span>
+        </button>
+        <button id="nav-workout" class="nav-item" onclick="switchTab('workout')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          <span>Workout</span>
+        </button>
+        <button id="nav-progress" class="nav-item" onclick="switchTab('progress')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          <span>Progress</span>
+        </button>
+      </nav>
+
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       UNIVERSAL ACCESSIBLE BOTTOM-SHEET MODAL
+       ===================================================================== -->
+  <div id="modal-backdrop" class="modal-backdrop" onclick="handleBackdropClick(event)" role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div>
+          <span id="modal-badge" class="badge badge-green" style="margin-bottom: 4px;">Info</span>
+          <h3 id="modal-title" class="card-title">Modal Title</h3>
+        </div>
+        <button class="icon-btn" onclick="closeModal()" aria-label="Close Modal">&times;</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+      <div id="modal-foot" class="modal-foot"></div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       APPLICATION JAVASCRIPT (100% SELF-CONTAINED)
+       ===================================================================== -->
+  <script>
+    /* =======================================================================
+       1. CURATED 45-MEAL INDIAN PURE VEGETARIAN DATABASE (15 PER SLOT)
+       STRICTLY BREAKFAST, LUNCH, DINNER ONLY
+       ======================================================================= */
+    const MEAL_DB = {
+      breakfast: [
+        { id: "b1", name: "Paneer Bhurji + 2 Phulkas", portion: "150g low-fat paneer, 2 whole wheat phulkas, onion-tomato, 1 tsp ghee", cal: 570, pro: 34, carbs: 52, fat: 22, fib: 8, prep: "15m", tags: ["Pure Veg", "High-Protein"], ingredients: ["150g crumbled paneer", "2 whole wheat phulkas", "1 medium onion & tomato", "1 tsp ghee, jeera, haldi, coriander"], steps: ["Heat 1 tsp ghee and temper jeera.", "Saute chopped onion, green chilli, and tomato until soft.", "Add haldi, salt, and crumbled paneer; cook 4 minutes.", "Serve hot with 2 soft wheat phulkas."] },
+        { id: "b2", name: "Moong Dal Paneer Chilla + Dahi", portion: "2 moong dal chillas (90g dal), 100g grated paneer stuffing, 150g curd", cal: 560, pro: 36, carbs: 54, fat: 19, fib: 9, prep: "15m", tags: ["Pure Veg", "High-Protein"], ingredients: ["90g soaked yellow moong dal", "100g grated paneer", "150g low-fat dahi", "Ginger, green chilli, coriander"], steps: ["Blend soaked moong dal with ginger and chilli into smooth batter.", "Cook thin chillas on a lightly greased tawa.", "Stuff with spiced grated paneer and fold.", "Serve with chilled curd."] },
+        { id: "b3", name: "Besan Chilla (2) + Hung Curd Dip", portion: "80g besan, veggies, 150g thick hung curd, mint chutney", cal: 510, pro: 28, carbs: 58, fat: 16, fib: 10, prep: "12m", tags: ["Pure Veg", "Quick/Budget"], ingredients: ["80g besan (gram flour)", "Chopped onion, tomato, spinach", "150g hung curd", "Ajwain, haldi, salt"], steps: ["Whisk besan with water, ajwain, haldi, and chopped veggies.", "Pour on hot non-stick tawa and roast both sides using 1 tsp oil.", "Serve hot with thick hung curd and mint chutney."] },
+        { id: "b4", name: "High-Protein Masala Oats + Milk/Whey", portion: "70g rolled oats, veggies, 1 scoop whey (or 250ml milk + 25g roasted chana)", cal: 530, pro: 36, carbs: 60, fat: 12, fib: 10, prep: "10m", tags: ["Pure Veg", "High-Protein", "Quick/Budget"], ingredients: ["70g rolled oats", "Mixed veggies (peas, carrot)", "1 scoop whey or 250ml toned milk", "1 tbsp chia seeds"], steps: ["Boil oats with veggies, turmeric, and salt for 5 minutes.", "Top with chia seeds.", "Pair with chilled whey shake or warm toned milk."] },
+        { id: "b5", name: "Tofu Scramble + 2 Multigrain Toasts", portion: "180g firm tofu, spinach, bell peppers, 2 multigrain slices", cal: 490, pro: 32, carbs: 46, fat: 18, fib: 8, prep: "12m", tags: ["Pure Veg", "High-Protein", "Vegan"], ingredients: ["180g firm tofu", "1 cup baby spinach & peppers", "2 multigrain bread slices", "1 tsp olive oil, turmeric, black pepper"], steps: ["Press and crumble firm tofu.", "Saute garlic, peppers, and spinach in 1 tsp oil.", "Toss in tofu with turmeric, kala namak, and pepper for 4 mins.", "Serve with crisp multigrain toast."] },
+        { id: "b6", name: "Soya Granules Poha + Peanuts", portion: "60g dry poha, 50g soya granules, 15g roasted peanuts, lemon", cal: 540, pro: 33, carbs: 68, fat: 13, fib: 9, prep: "15m", tags: ["Pure Veg", "High-Protein", "Quick/Budget", "Vegan"], ingredients: ["60g thick poha", "50g soya granules", "15g peanuts", "Mustard seeds, curry leaves, onion, lemon"], steps: ["Boil soya granules 5 mins and squeeze out water.", "Temper mustard seeds, curry leaves, onion, and peanuts.", "Add rinsed poha, soya granules, haldi, and salt. Finish with lemon."] },
+        { id: "b7", name: "Stuffed Paneer Paratha (2) + Low-Fat Curd", portion: "2 whole wheat parathas stuffed with 140g paneer, 150g curd", cal: 610, pro: 34, carbs: 66, fat: 21, fib: 8, prep: "20m", tags: ["Pure Veg", "High-Protein"], ingredients: ["140g grated paneer", "2 wheat dough balls", "150g low-fat dahi", "1 tsp ghee, jeera powder, coriander"], steps: ["Mix grated paneer with spices and chopped coriander.", "Stuff into wheat dough and roll gently.", "Roast on tawa using 1 tsp ghee total. Serve with dahi."] },
+        { id: "b8", name: "Sprouted Moong & Paneer Chaat Bowl", portion: "1.5 katori steamed sprouts, 100g seared paneer, onion, tomato, lemon", cal: 495, pro: 31, carbs: 50, fat: 17, fib: 11, prep: "10m", tags: ["Pure Veg", "High-Protein", "Quick/Budget"], ingredients: ["1.5 katori moong & chana sprouts", "100g paneer cubes", "Onion, tomato, cucumber", "Chaat masala, lemon juice"], steps: ["Lightly steam sprouts for 5 mins.", "Pan-sear paneer cubes with chaat masala.", "Toss everything with chopped veggies and fresh lemon."] },
+        { id: "b9", name: "Greek Yogurt / Hung Curd Protein Bowl", portion: "250g hung curd, 45g oats, 1 banana, 15g almonds, 1 tbsp flax", cal: 550, pro: 29, carbs: 68, fat: 17, fib: 9, prep: "5m", tags: ["Pure Veg", "Quick/Budget"], ingredients: ["250g thick hung curd", "45g toasted oats", "1 ripe banana", "15g almonds & 1 tbsp flax"], steps: ["Whisk hung curd with a pinch of cinnamon.", "Top with sliced banana, oats, almonds, and flax seeds."] },
+        { id: "b10", name: "Peanut Butter Banana Shake + 2 Toast", portion: "300ml milk, 1 scoop whey, 1 banana, 1 tbsp PB, 2 wheat toasts", cal: 600, pro: 38, carbs: 70, fat: 17, fib: 7, prep: "6m", tags: ["Pure Veg", "High-Protein", "Quick/Budget"], ingredients: ["300ml toned milk", "1 scoop whey protein", "1 banana & 1 tbsp peanut butter", "2 whole wheat toasts"], steps: ["Blend milk, banana, whey, and peanut butter until creamy.", "Serve alongside 2 plain whole wheat toasts."] },
+        { id: "b11", name: "Ragi Dosa (2) + Sambar + Paneer Side", portion: "2 crisp ragi dosas, 1 katori thick dal sambar, 100g grilled paneer", cal: 540, pro: 30, carbs: 62, fat: 18, fib: 10, prep: "18m", tags: ["Pure Veg", "High-Protein"], ingredients: ["Ragi-urad dosa batter", "1 katori sambar", "100g paneer strips", "Mint/coconut chutney"], steps: ["Spread thin ragi dosas on hot tawa.", "Pan-grill 100g spiced paneer on the side.", "Serve hot with lentil-rich sambar."] },
+        { id: "b12", name: "Sattu Stuffed Paratha (2) + Curd", portion: "2 wheat parathas with 70g roasted chana sattu, 150g dahi", cal: 560, pro: 26, carbs: 76, fat: 16, fib: 11, prep: "18m", tags: ["Pure Veg", "Quick/Budget"], ingredients: ["70g chana sattu", "Whole wheat dough", "150g dahi", "Ajwain, pickle masala, onion"], steps: ["Mix sattu with chopped onion, green chilli, lemon, and ajwain.", "Stuff into wheat dough and roast with 1 tsp ghee.", "Serve with chilled curd."] },
+        { id: "b13", name: "Tofu & Avocado / Peanut Multigrain Sandwich", portion: "150g grilled spiced tofu, 2 multigrain slices, mint chutney, salad", cal: 500, pro: 30, carbs: 50, fat: 19, fib: 9, prep: "12m", tags: ["Pure Veg", "High-Protein", "Vegan", "Quick/Budget"], ingredients: ["150g sliced firm tofu", "2 multigrain bread slices", "Cucumber, tomato, mint chutney", "1 tsp olive oil"], steps: ["Grill spiced tofu slices until golden.", "Layer inside toasted multigrain bread with veggies and mint chutney."] },
+        { id: "b14", name: "Overnight Soy Milk Chia Oats + Seeds", portion: "70g oats, 300ml unsweetened soy milk, 1 tbsp chia, 20g pumpkin seeds", cal: 520, pro: 29, carbs: 62, fat: 17, fib: 12, prep: "5m", tags: ["Pure Veg", "Vegan", "Quick/Budget"], ingredients: ["70g rolled oats", "300ml soy milk", "1 tbsp chia seeds", "20g pumpkin seeds & berries/apple"], steps: ["Combine oats, soy milk, and chia seeds overnight in fridge.", "Top with roasted pumpkin seeds and diced apple in morning."] },
+        { id: "b15", name: "Daliya (Broken Wheat) Khichdi + Paneer", portion: "80g daliya & moong dal mix, veggies, 100g sautéed paneer", cal: 535, pro: 31, carbs: 64, fat: 16, fib: 11, prep: "20m", tags: ["Pure Veg", "High-Protein", "Quick/Budget"], ingredients: ["50g daliya + 30g moong dal", "100g paneer cubes", "Peas, carrots, jeera"], steps: ["Pressure cook daliya, moong dal, and veggies for 3 whistles.", "Top with pan-seared spiced paneer cubes."] }
+      ],
+      lunch: [
+        { id: "l1", name: "Soya Chunks Pulao + Boondi Raita", portion: "60g dry soya chunks, 80g raw basmati rice, peas, 150g dahi raita", cal: 650, pro: 40, carbs: 86, fat: 14, fib: 10, prep: "25m", tags: ["Pure Veg", "High-Protein", "Quick/Budget"], ingredients: ["60g dry soya chunks", "80g basmati rice", "150g dahi + 1 tbsp boondi", "Whole spices, onion, peas"], steps: ["Boil and squeeze soya chunks.", "Saute whole spices, onion, peas, and soya chunks in 1 tsp ghee.", "Add soaked rice and water; cook until fluffy. Serve with raita."] },
+        { id: "l2", name: "Rajma + Steamed Rice + Curd + Salad", portion: "1.5 katori rajma, 1 katori cooked rice, 150g dahi, kachumber salad", cal: 660, pro: 28, carbs: 98, fat: 14, fib: 14, prep: "25m", tags: ["Pure Veg", "Quick/Budget"], ingredients: ["75g dry rajma (cooked)", "1 katori steamed rice", "150g low-fat curd", "Cucumber-onion-tomato salad"], steps: ["Simmer boiled rajma in ginger-garlic-tomato gravy.", "Serve hot over steamed rice with chilled curd and fresh salad."] },
+        { id: "l3", name: "Dal Tadka + 2 Rotis + Grilled Paneer", portion: "1.5 katori arhar/moong dal, 2 wheat rotis, 120g grilled paneer", cal: 655, pro: 37, carbs: 74, fat: 22, fib: 11, prep: "20m", tags: ["Pure Veg", "High-Protein"], ingredients: ["1.5 katori cooked dal", "2 whole wheat rotis", "120g paneer cubes", "Jeera, garlic, 1 tsp ghee"], steps: ["Finish boiled dal with light jeera-garlic tadka.", "Pan-grill marinated paneer cubes.", "Serve together with 2 warm rotis and salad."] },
+        { id: "l4", name: "Soya Keema + 2 Multigrain Rotis", portion: "65g soya granules, green peas, 2 multigrain rotis, green salad", cal: 615, pro: 42, carbs: 76, fat: 12, fib: 12, prep: "20m", tags: ["Pure Veg", "High-Protein", "Quick/Budget", "Vegan"], ingredients: ["65g soya granules", "1/2 cup green peas", "2 multigrain rotis", "Onion-tomato-garam masala"], steps: ["Boil and squeeze soya granules well.", "Cook in rich onion-tomato-ginger masala with peas.", "Serve hot with 2 multigrain rotis and lemon."] },
+        { id: "l5", name: "Tofu Tikka Quinoa / Brown Rice Bowl", portion: "180g tandoori tofu, 1 katori cooked quinoa/rice, sautéed veggies", cal: 630, pro: 36, carbs: 68, fat: 21, fib: 11, prep: "20m", tags: ["Pure Veg", "High-Protein", "Vegan"], ingredients: ["180g firm tofu", "1 katori cooked quinoa or rice", "Bell peppers, broccoli", "Tandoori masala, lemon"], steps: ["Marinate tofu cubes in spices and lemon; pan-grill until charred.", "Saute veggies lightly.", "Assemble warm bowl over quinoa or brown rice."] },
+        { id: "l6", name: "Moong Dal Khichdi + Roasted Paneer + Curd", portion: "1.5 bowl dal-rice khichdi, 120g roasted paneer, 150g curd", cal: 650, pro: 36, carbs: 78, fat: 19, fib: 9, prep: "20m", tags: ["Pure Veg", "High-Protein"], ingredients: ["Yellow moong dal & rice", "120g paneer cubes", "150g curd", "1 tsp ghee, jeera, hing"], steps: ["Pressure cook dal and rice with haldi and veggies.", "Roast paneer cubes with black pepper and jeera.", "Serve warm khichdi topped with paneer and curd."] },
+        { id: "l7", name: "Chana Masala + 2 Rotis + Buttermilk", portion: "1.5 katori chole, 2 wheat rotis, 1 glass spiced chaas, salad", cal: 625, pro: 27, carbs: 90, fat: 15, fib: 14, prep: "25m", tags: ["Pure Veg", "Quick/Budget"], ingredients: ["75g dry chickpeas (cooked)", "2 whole wheat rotis", "250ml buttermilk (chaas)", "Chana masala, onion, tomato"], steps: ["Simmer boiled chickpeas in spiced tomato-onion gravy.", "Serve with 2 rotis and chilled jeera buttermilk."] },
+        { id: "l8", name: "Kadhai Paneer + 2 Phulkas + Raita", portion: "150g paneer, capsicum, 2 wheat phulkas, 100g cucumber raita", cal: 645, pro: 35, carbs: 62, fat: 26, fib: 8, prep: "20m", tags: ["Pure Veg", "High-Protein"], ingredients: ["150g paneer", "1 capsicum & 1 onion", "2 phulkas", "100g cucumber raita"], steps: ["Toss paneer and capsicum with crushed coriander seeds and tomato puree.", "Serve with 2 phulkas and chilled cucumber raita."] },
+        { id: "l9", name: "Black Chana Curry + Jeera Rice + Curd", portion: "1.5 katori kala chana, 1 katori jeera rice, 150g dahi", cal: 635, pro: 29, carbs: 92, fat: 14, fib: 15, prep: "25m", tags: ["Pure Veg", "Quick/Budget"], ingredients: ["75g dry kala chana", "1 katori jeera rice", "150g dahi", "Ginger, garlic, amchur"], steps: ["Pressure cook soaked kala chana with spices.", "Simmer into thick gravy and serve with jeera rice and curd."] },
+        { id: "l10", name: "Palak Tofu + 2 Jowar Rotis + Dal", portion: "160g tofu in spinach gravy, 2 jowar rotis, 1 small katori dal", cal: 620, pro: 35, carbs: 70, fat: 20, fib: 12, prep: "22m", tags: ["Pure Veg", "High-Protein", "Vegan"], ingredients: ["160g firm tofu", "2 cups fresh spinach", "2 jowar rotis", "1 small katori moong dal"], steps: ["Blanch and puree spinach with garlic.", "Simmer seared tofu cubes in spinach puree.", "Serve with 2 jowar rotis and dal."] },
+        { id: "l11", name: "Matar Paneer + 1 Katori Rice + Salad", portion: "140g paneer, 1/2 cup peas, 1 katori steamed rice, green salad", cal: 640, pro: 33, carbs: 74, fat: 22, fib: 9, prep: "20m", tags: ["Pure Veg", "High-Protein"], ingredients: ["140g paneer", "1/2 cup green peas", "1 katori cooked rice", "Onion-tomato gravy"], steps: ["Cook peas in spiced onion-tomato puree.", "Add paneer cubes and simmer 5 mins. Serve with rice."] },
+        { id: "l12", name: "Lobia (Black-Eyed Peas) Curry + 2 Rotis + Curd", portion: "1.5 katori lobia, 2 wheat rotis, 150g curd, salad", cal: 610, pro: 30, carbs: 86, fat: 13, fib: 14, prep: "22m", tags: ["Pure Veg", "Quick/Budget"], ingredients: ["75g dry lobia", "2 wheat rotis", "150g curd", "Tomato, jeera, coriander"], steps: ["Pressure cook lobia in spiced tomato-onion base.", "Serve warm with 2 rotis and chilled curd."] },
+        { id: "l13", name: "Paneer Tikka Whole Wheat Wrap + Chaas", portion: "150g tandoori paneer, 2 thin wheat wraps, veggies, 1 glass chaas", cal: 630, pro: 36, carbs: 66, fat: 23, fib: 9, prep: "15m", tags: ["Pure Veg", "High-Protein", "Quick/Budget"], ingredients: ["150g paneer strips", "2 thin wheat rotis", "Onion, capsicum, mint-curd sauce", "250ml chaas"], steps: ["Grill tandoori spiced paneer and peppers.", "Roll in warm rotis with mint-curd sauce. Pair with chaas."] },
+        { id: "l14", name: "Soya Chunks Curry + 2 Rotis + Salad", portion: "65g soya chunks, potato/tomato gravy, 2 rotis, salad", cal: 605, pro: 40, carbs: 78, fat: 12, fib: 11, prep: "20m", tags: ["Pure Veg", "High-Protein", "Quick/Budget", "Vegan"], ingredients: ["65g soya chunks", "2 whole wheat rotis", "Onion, tomato, garam masala"], steps: ["Boil and squeeze soya chunks.", "Simmer in spiced onion-tomato gravy for 10 mins.", "Serve with 2 rotis and cucumber salad."] },
+        { id: "l15", name: "Masoor Dal + Brown Rice + Roasted Tofu", portion: "1.5 katori red masoor dal, 1 katori brown rice, 150g roasted tofu", cal: 645, pro: 37, carbs: 82, fat: 17, fib: 12, prep: "22m", tags: ["Pure Veg", "High-Protein", "Vegan"], ingredients: ["70g masoor dal", "1 katori brown rice", "150g spiced tofu cubes"], steps: ["Cook masoor dal with garlic and turmeric.", "Pan-roast tofu cubes with black pepper and serve with brown rice."] }
+      ],
+      dinner: [
+        { id: "d1", name: "Palak Paneer + 2 Jowar Rotis", portion: "150g low-fat paneer, spinach puree, 2 jowar rotis, salad", cal: 560, pro: 34, carbs: 54, fat: 22, fib: 10, prep: "20m", tags: ["Pure Veg", "High-Protein"], ingredients: ["150g paneer", "2 cups fresh palak", "2 jowar rotis", "Garlic, jeera, 1 tsp ghee"], steps: ["Blanch and blend spinach smooth.", "Temper garlic and cumin in 1 tsp ghee, add palak and paneer.", "Serve hot with 2 jowar rotis."] },
+        { id: "d2", name: "Soya Chunks Stir-Fry + 1 Roti + Curd", portion: "65g soya chunks, bell peppers, broccoli, 1 roti, 100g curd", cal: 525, pro: 40, carbs: 60, fat: 11, fib: 11, prep: "15m", tags: ["Pure Veg", "High-Protein", "Quick/Budget"], ingredients: ["65g boiled soya chunks", "Bell peppers & broccoli", "1 wheat roti", "100g curd, soy sauce, garlic"], steps: ["Stir-fry garlic, veggies, and squeezed soya chunks on high flame.", "Season with black pepper and 1 tsp soy sauce.", "Serve with 1 roti and curd."] },
+        { id: "d3", name: "Grilled Paneer & Veggies + Dal Soup", portion: "160g herb-grilled paneer, broccoli/zucchini, 1 bowl moong dal soup", cal: 545, pro: 37, carbs: 42, fat: 24, fib: 9, prep: "15m", tags: ["Pure Veg", "High-Protein"], ingredients: ["160g paneer", "Broccoli, zucchini, peppers", "1 bowl yellow moong dal soup"], steps: ["Marinate paneer and veggies in curd, pepper, and oregano; pan-grill.", "Serve with warm, light moong dal soup."] },
+        { id: "d4", name: "Sprouts & Paneer Stir-Fry Bowl", portion: "1 katori steamed sprouts, 130g paneer cubes, veggies, lemon", cal: 520, pro: 34, carbs: 46, fat: 21, fib: 10, prep: "12m", tags: ["Pure Veg", "High-Protein", "Quick/Budget"], ingredients: ["1 katori moong sprouts", "130g paneer", "Capsicum, onion, tomato", "Jeera, chaat masala"], steps: ["Saute onion, capsicum, and paneer cubes on high heat.", "Toss in steamed sprouts, spices, and lemon juice."] },
+        { id: "d5", name: "Moong Dal Soup + Crispy Tofu Salad", portion: "1.5 bowl thick dal-veggie soup, 180g spiced grilled tofu salad", cal: 515, pro: 36, carbs: 48, fat: 18, fib: 11, prep: "18m", tags: ["Pure Veg", "High-Protein", "Vegan"], ingredients: ["60g yellow moong dal", "180g firm tofu", "Carrots, bottle gourd, cucumber"], steps: ["Pressure cook dal and veggies; blend half for creamy texture.", "Serve with pan-seared crispy spiced tofu salad."] },
+        { id: "d6", name: "Stuffed Besan Paneer Wrap (2)", portion: "2 besan chilla wraps stuffed with 120g spiced paneer & veggies", cal: 550, pro: 35, carbs: 50, fat: 22, fib: 9, prep: "15m", tags: ["Pure Veg", "High-Protein", "Quick/Budget"], ingredients: ["70g besan", "120g paneer", "Shredded cabbage, onion, mint dip"], steps: ["Make 2 thin besan chillas.", "Fill with sautéed paneer, crunchy veggies, and mint dip; roll tight."] },
+        { id: "d7", name: "Low-Oil Paneer Bhurji + 2 Phulkas", portion: "150g paneer, 2 phulkas, cucumber salad", cal: 555, pro: 34, carbs: 52, fat: 21, fib: 8, prep: "15m", tags: ["Pure Veg", "High-Protein"], ingredients: ["150g crumbled paneer", "2 phulkas", "Onion, tomato, capsicum"], steps: ["Saute veggies in 1 tsp oil, add spices and crumbled paneer.", "Serve hot with 2 phulkas and salad."] },
+        { id: "d8", name: "Tofu & Broccoli Curry + Quinoa", portion: "180g firm tofu, broccoli florets, light tomato curry, 1 katori quinoa", cal: 530, pro: 33, carbs: 56, fat: 18, fib: 11, prep: "20m", tags: ["Pure Veg", "High-Protein", "Vegan"], ingredients: ["180g firm tofu", "1 cup broccoli", "1 katori cooked quinoa", "Tomato-ginger base"], steps: ["Pan-sear tofu and steam broccoli.", "Simmer in light tomato-ginger gravy and serve over quinoa."] },
+        { id: "d9", name: "Chickpea & Paneer Warm Salad Bowl", portion: "1 katori boiled chickpeas, 120g paneer, veggies, mint-curd dressing", cal: 545, pro: 32, carbs: 52, fat: 22, fib: 11, prep: "12m", tags: ["Pure Veg", "High-Protein", "Quick/Budget"], ingredients: ["1 katori chickpeas", "120g paneer", "Cucumber, cherry tomatoes", "Hung curd + mint dressing"], steps: ["Warm chickpeas and pan-sear paneer cubes.", "Toss with fresh veggies and mint-curd dressing."] },
+        { id: "d10", name: "Dal Palak + 2 Rotis + Curd", portion: "1.5 katori thick dal palak, 2 wheat rotis, 100g curd", cal: 540, pro: 27, carbs: 74, fat: 13, fib: 12, prep: "20m", tags: ["Pure Veg", "Quick/Budget"], ingredients: ["70g toor/moong dal", "2 cups chopped palak", "2 wheat rotis", "100g curd"], steps: ["Pressure cook dal with chopped spinach and garlic.", "Temper with jeera and hing. Serve with 2 rotis and curd."] },
+        { id: "d11", name: "Soya Keema Stuffed Chilla (2)", portion: "2 besan chillas, 55g spiced soya granules filling, mint chutney", cal: 535, pro: 38, carbs: 56, fat: 14, fib: 11, prep: "18m", tags: ["Pure Veg", "High-Protein", "Vegan", "Quick/Budget"], ingredients: ["65g besan", "55g soya granules", "Onion, ginger, mint chutney"], steps: ["Cook spiced soya granules filling.", "Make 2 crisp besan chillas and fold with soya filling."] },
+        { id: "d12", name: "Mushroom & Tofu Matar + 2 Rotis", portion: "150g tofu, 100g mushrooms, peas, 2 wheat rotis", cal: 540, pro: 33, carbs: 60, fat: 17, fib: 10, prep: "20m", tags: ["Pure Veg", "High-Protein", "Vegan"], ingredients: ["150g tofu", "100g sliced mushrooms", "1/3 cup peas", "2 wheat rotis"], steps: ["Saute mushrooms until browned.", "Add tofu, peas, and tomato-onion masala; cook 8 mins. Serve with rotis."] },
+        { id: "d13", name: "Lauki Chana Dal + 2 Rotis + Paneer Side", portion: "1.5 katori lauki chana dal, 2 rotis, 100g spiced paneer", cal: 565, pro: 32, carbs: 66, fat: 18, fib: 12, prep: "22m", tags: ["Pure Veg", "High-Protein"], ingredients: ["Lauki & chana dal", "2 wheat rotis", "100g grilled paneer"], steps: ["Pressure cook lauki and chana dal with light spices.", "Serve with 2 rotis and pan-grilled paneer on the side."] },
+        { id: "d14", name: "Oats & Moong Dal Khichdi + Curd", portion: "1.5 bowl oats-moong khichdi, 100g paneer cubes, 100g curd", cal: 530, pro: 31, carbs: 62, fat: 17, fib: 10, prep: "15m", tags: ["Pure Veg", "Quick/Budget"], ingredients: ["50g rolled oats + 40g moong dal", "100g paneer", "100g dahi", "Mixed veggies"], steps: ["Cook oats, soaked moong dal, and veggies with turmeric and jeera.", "Top with sautéed paneer cubes and serve with curd."] },
+        { id: "d15", name: "Rajma & Soya Tikki Platter + Mint Dip", portion: "4 pan-seared rajma-soya tikkis, sautéed veggies, hung curd dip", cal: 510, pro: 34, carbs: 56, fat: 15, fib: 12, prep: "20m", tags: ["Pure Veg", "High-Protein", "Quick/Budget"], ingredients: ["1 katori mashed rajma", "50g boiled soya granules", "100g hung curd dip", "Roasted spices, coriander"], steps: ["Mash rajma and soya granules with spices and 2 tbsp besan.", "Shape into 4 tikkis and pan-sear with minimal oil.", "Serve with veggies and mint-curd dip."] }
+      ]
+    };
+
+    /* =======================================================================
+       2. STRUCTURED 6-DAY STRENGTH & FAT-LOSS SPLIT + SUNDAY RECOVERY
+       ======================================================================= */
+    const SPLIT_SCHEDULE = {
+      Mon: { title: "Push (Chest, Shoulders, Triceps)", muscles: ["Chest", "Shoulders", "Triceps"] },
+      Tue: { title: "Pull (Back, Biceps, Core)", muscles: ["Back", "Biceps", "Core"] },
+      Wed: { title: "Legs & Fat-Burn Finisher", muscles: ["Quads", "Hamstrings", "Conditioning"] },
+      Thu: { title: "Upper Body Strength", muscles: ["Chest", "Back", "Shoulders"] },
+      Fri: { title: "Lower Body & Core", muscles: ["Quads", "Glutes", "Core"] },
+      Sat: { title: "Full Body Conditioning & Mobility", muscles: ["Full Body", "Conditioning", "Recovery"] },
+      Sun: { title: "Active Recovery & Stretching", muscles: ["Recovery"] }
+    };
+
+    const EXERCISE_DB = {
+      Gym: {
+        Chest: [
+          { name: "Incline Dumbbell Press", sets: 4, reps: "8-12", rest: "90s", cues: "Set bench to 30°. Retract shoulder blades, lower dumbbells slowly to upper chest, press cleanly.", breathing: "Inhale on the way down, exhale forcefully as you press up.", mistakes: "Flaring elbows to 90° or bouncing weights off chest." },
+          { name: "Flat Barbell Bench Press", sets: 4, reps: "6-10", rest: "120s", cues: "Plant feet firmly, slight arch in lower back, touch mid-chest and drive straight up.", breathing: "Take a deep brace before lowering, exhale near lockout.", mistakes: "Lifting glutes off bench or letting wrists bend backward." },
+          { name: "Cable Chest Flyes", sets: 3, reps: "12-15", rest: "60s", cues: "Keep a soft bend in elbows, sweep handles together in front of sternum, squeeze 1 sec.", breathing: "Exhale as hands meet, inhale smoothly as arms open.", mistakes: "Turning the fly into a press or using body momentum." }
+        ],
+        Shoulders: [
+          { name: "Seated Dumbbell Overhead Press", sets: 3, reps: "8-12", rest: "90s", cues: "Brace core against backrest, press dumbbells overhead smoothly, lower to ear level.", breathing: "Exhale pressing up, inhale lowering under control.", mistakes: "Excessive lower-back arching or half-reps." },
+          { name: "Dumbbell Lateral Raises", sets: 4, reps: "12-15", rest: "60s", cues: "Slight forward lean, lead with elbows to shoulder height, pause briefly at top.", breathing: "Exhale lifting, inhale lowering slowly.", mistakes: "Swinging torso or shrugging traps up toward ears." }
+        ],
+        Triceps: [
+          { name: "Rope Tricep Pushdowns", sets: 3, reps: "12-15", rest: "60s", cues: "Pin elbows tight to ribs, push rope down and flare hands outward at bottom.", breathing: "Exhale extending arms, inhale returning to 90°.", mistakes: "Letting elbows drift forward or leaning body weight over rope." },
+          { name: "Overhead Dumbbell Extension", sets: 3, reps: "10-12", rest: "60s", cues: "Keep elbows tucked near ears, lower dumbbell behind head for deep stretch, extend up.", breathing: "Inhale on stretch, exhale on extension.", mistakes: "Flaring elbows wide or arching lower back." }
+        ],
+        Back: [
+          { name: "Wide-Grip Lat Pulldowns", sets: 4, reps: "8-12", rest: "90s", cues: "Slight lean back, drive elbows down toward ribs, pull bar to upper chest.", breathing: "Exhale pulling down, inhale controlling bar up.", mistakes: "Swinging backward or pulling bar behind neck." },
+          { name: "Seated Cable Rows", sets: 4, reps: "10-12", rest: "90s", cues: "Chest tall, pull handle toward belly button, squeeze shoulder blades together.", breathing: "Exhale on pull, inhale on controlled stretch.", mistakes: "Rounding lower back or rocking torso excessively." },
+          { name: "Single-Arm Dumbbell Rows", sets: 3, reps: "10-12", rest: "60s", cues: "Support hand on bench, pull dumbbell back toward hip pocket.", breathing: "Exhale pulling up, inhale lowering.", mistakes: "Twisting torso open to heave heavy weight." }
+        ],
+        Biceps: [
+          { name: "EZ-Bar Bicep Curls", sets: 3, reps: "10-12", rest: "60s", cues: "Elbows locked at sides, curl bar up smoothly and squeeze biceps at top.", breathing: "Exhale curling up, inhale lowering slowly.", mistakes: "Using lower-back swing to lift the bar." },
+          { name: "Dumbbell Hammer Curls", sets: 3, reps: "12", rest: "60s", cues: "Neutral palms-in grip, curl steadily without swinging elbows forward.", breathing: "Exhale up, inhale down.", mistakes: "Rushing the eccentric (lowering) phase." }
+        ],
+        Quads: [
+          { name: "Barbell Back Squats", sets: 4, reps: "6-10", rest: "120s", cues: "Brace core, sit hips back and down until thighs are parallel, drive through mid-foot.", breathing: "Deep breath & brace at top, exhale past sticking point.", mistakes: "Knees caving inward or heels lifting off floor." },
+          { name: "Leg Press Machine", sets: 4, reps: "10-12", rest: "90s", cues: "Feet shoulder-width, lower sled to 90° knee bend, press without locking knees.", breathing: "Inhale lowering, exhale pressing.", mistakes: "Locking knees out fully or letting lower back curl off pad." },
+          { name: "Dumbbell Bulgarian Split Squats", sets: 3, reps: "10/leg", rest: "75s", cues: "Rear foot on bench, drop back knee straight down, drive up through front heel.", breathing: "Inhale down, exhale up.", mistakes: "Standing too close to bench or leaning too far back." }
+        ],
+        Hamstrings: [
+          { name: "Dumbbell Romanian Deadlifts", sets: 4, reps: "8-12", rest: "90s", cues: "Soft knees, hinge hips straight back keeping weights close to legs, feel hamstring stretch.", breathing: "Inhale hinging back, exhale standing tall.", mistakes: "Rounding upper/lower back or turning it into a squat." },
+          { name: "Seated / Lying Leg Curls", sets: 3, reps: "12-15", rest: "60s", cues: "Curl heels smoothly toward glutes, squeeze 1 second, lower slowly.", breathing: "Exhale curling, inhale extending.", mistakes: "Lifting hips off the pad." }
+        ],
+        Glutes: [
+          { name: "Barbell Hip Thrusts", sets: 4, reps: "10-12", rest: "90s", cues: "Upper back on bench, shins vertical at top, squeeze glutes hard with chin tucked.", breathing: "Exhale thrusting up, inhale lowering.", mistakes: "Hyperextending lower back instead of squeezing glutes." },
+          { name: "Walking Dumbbell Lunges", sets: 3, reps: "12/leg", rest: "75s", cues: "Controlled stride, torso upright, push firmly through front heel.", breathing: "Inhale stepping down, exhale driving up.", mistakes: "Front knee slamming forward or short choppy steps." }
+        ],
+        Core: [
+          { name: "Hanging Leg Raises", sets: 3, reps: "12-15", rest: "60s", cues: "Curl pelvis upward toward ribs rather than just swinging legs.", breathing: "Exhale lifting legs, inhale lowering slowly.", mistakes: "Swinging body back and forth." },
+          { name: "Weighted Plank Hold", sets: 3, reps: "45-60s", rest: "60s", cues: "Straight line head-to-heels, squeeze glutes and brace abs hard.", breathing: "Steady, controlled nasal breathing.", mistakes: "Letting hips sag toward floor." }
+        ],
+        Conditioning: [
+          { name: "Incline Treadmill Power Walk", sets: 1, reps: "15 min", rest: "0s", cues: "10-12% incline at 4.5-5.5 km/h. Stand tall without holding handrails.", breathing: "Rhythmic steady breathing.", mistakes: "Leaning back and hanging onto console." },
+          { name: "Kettlebell / Dumbbell Swings", sets: 4, reps: "15-20", rest: "60s", cues: "Explosive hip hinge snaps weight to chest height—arms stay relaxed.", breathing: "Sharp exhale at top of swing.", mistakes: "Squatting instead of hinging or lifting with shoulders." }
+        ],
+        "Full Body": [
+          { name: "Dumbbell Thrusters", sets: 4, reps: "12", rest: "75s", cues: "Deep squat with dumbbells at shoulders, use leg drive to press overhead.", breathing: "Inhale squat, exhale drive up.", mistakes: "Pressing before hips extend." }
+        ],
+        Recovery: [
+          { name: "10,000 Steps Brisk Walk", sets: 1, reps: "45-60 min", rest: "0s", cues: "Low-impact outdoor or treadmill walk to boost recovery & fat burn.", breathing: "Conversational nasal pace.", mistakes: "Slouching while looking down at phone." },
+          { name: "Full-Body Mobility & Stretching", sets: 1, reps: "15 min", rest: "0s", cues: "Cat-cow, world's greatest stretch, pigeon pose, chest & hamstring stretches.", breathing: "Slow deep exhales into each stretch.", mistakes: "Bouncing into tight stretches." }
+        ]
+      },
+      Home: {
+        Chest: [
+          { name: "Standard / Decline Push-Ups", sets: 4, reps: "12-15", rest: "60s", cues: "Body in rigid plank, lower chest near floor with elbows at 45°, press up.", breathing: "Inhale down, exhale pushing up.", mistakes: "Sagging hips or flared elbows." },
+          { name: "Dumbbell Floor Press", sets: 4, reps: "10-12", rest: "75s", cues: "Lie on floor, lower elbows gently to touch mat, press dumbbells up.", breathing: "Inhale down, exhale up.", mistakes: "Bouncing elbows off floor." }
+        ],
+        Shoulders: [
+          { name: "Pike Push-Ups", sets: 3, reps: "8-12", rest: "75s", cues: "Hips high in inverted V, lower crown of head forward between hands, press back.", breathing: "Inhale down, exhale up.", mistakes: "Flaring elbows straight out." },
+          { name: "Dumbbell Overhead Press", sets: 4, reps: "10-12", rest: "75s", cues: "Stand tall, brace abs, press dumbbells overhead without arching back.", breathing: "Exhale up, inhale down.", mistakes: "Leaning back excessively." }
+        ],
+        Triceps: [
+          { name: "Diamond Push-Ups", sets: 3, reps: "10-12", rest: "60s", cues: "Hands close forming diamond under chest, elbows tucked.", breathing: "Inhale down, exhale up.", mistakes: "Hips sagging." },
+          { name: "Chair Tricep Dips", sets: 3, reps: "12-15", rest: "60s", cues: "Keep back close to chair edge, lower to 90° elbow bend, press up.", breathing: "Inhale down, exhale up.", mistakes: "Dipping too deep and straining front shoulder." }
+        ],
+        Back: [
+          { name: "Single-Arm Dumbbell Rows", sets: 4, reps: "10-12", rest: "60s", cues: "Brace on chair or bed, pull dumbbell to hip, squeeze lat.", breathing: "Exhale pulling, inhale lowering.", mistakes: "Jerking torso." },
+          { name: "Superman Back Extensions", sets: 3, reps: "15", rest: "45s", cues: "Lie face down, lift chest and legs together, pause 2 seconds at top.", breathing: "Exhale lifting, inhale lowering.", mistakes: "Cranking neck upward." }
+        ],
+        Biceps: [
+          { name: "Dumbbell Bicep Curls", sets: 3, reps: "12", rest: "60s", cues: "Pin elbows at sides, supinate wrists as you curl up.", breathing: "Exhale up, inhale down.", mistakes: "Swinging hips." },
+          { name: "Dumbbell Hammer Curls", sets: 3, reps: "12-15", rest: "60s", cues: "Neutral grip, controlled tempo.", breathing: "Exhale up, inhale down.", mistakes: "Dropping weights too fast." }
+        ],
+        Quads: [
+          { name: "Dumbbell Goblet Squats", sets: 4, reps: "12-15", rest: "75s", cues: "Hold dumbbell tight at chest, squat deep with chest proud.", breathing: "Inhale down, exhale up.", mistakes: "Heels lifting." },
+          { name: "Chair Bulgarian Split Squats", sets: 3, reps: "10/leg", rest: "75s", cues: "Rear foot on chair, drop straight down, push through front heel.", breathing: "Inhale down, exhale up.", mistakes: "Front knee caving inward." }
+        ],
+        Hamstrings: [
+          { name: "Dumbbell Romanian Deadlifts", sets: 4, reps: "10-12", rest: "75s", cues: "Hinge hips back with flat back, feel deep hamstring stretch.", breathing: "Inhale down, exhale up.", mistakes: "Rounding spine." }
+        ],
+        Glutes: [
+          { name: "Single-Leg Glute Bridges", sets: 3, reps: "12/leg", rest: "60s", cues: "Drive through heel, pause 2 seconds squeezing glute at top.", breathing: "Exhale up, inhale down.", mistakes: "Over-arching lower back." },
+          { name: "Reverse Lunges", sets: 3, reps: "12/leg", rest: "60s", cues: "Step back smoothly, keep front shin vertical.", breathing: "Inhale down, exhale up.", mistakes: "Losing balance by stepping on a tightrope." }
+        ],
+        Core: [
+          { name: "Plank to Shoulder Taps", sets: 3, reps: "40 sec", rest: "45s", cues: "Wide feet, keep hips completely still while tapping opposite shoulder.", breathing: "Steady breathing.", mistakes: "Rocking hips side to side." },
+          { name: "Floor Leg Raises", sets: 3, reps: "12-15", rest: "45s", cues: "Press lower back flat into floor, lower legs slowly without touching.", breathing: "Exhale lifting, inhale lowering.", mistakes: "Lower back arching off floor." }
+        ],
+        Conditioning: [
+          { name: "Mountain Climbers", sets: 4, reps: "40 sec", rest: "45s", cues: "Keep hips low and drive knees briskly toward chest.", breathing: "Rhythmic breathing.", mistakes: "Piking hips too high." },
+          { name: "Step-Back / Full Burpees", sets: 4, reps: "10-12", rest: "60s", cues: "Steady sustainable pace, land softly on balls of feet.", breathing: "Exhale jumping up.", mistakes: "Slamming chest or knees." }
+        ],
+        "Full Body": [
+          { name: "Dumbbell Squat to Press", sets: 4, reps: "12", rest: "75s", cues: "Smooth transition from deep goblet squat into overhead press.", breathing: "Inhale squat, exhale press.", mistakes: "Rounding back at bottom." }
+        ],
+        Recovery: [
+          { name: "10,000 Steps Outdoor Walk", sets: 1, reps: "45-60 min", rest: "0s", cues: "Brisk conversational pace outdoors.", breathing: "Nasal breathing.", mistakes: "Skipping hydration." },
+          { name: "Yoga & Mobility Flow", sets: 1, reps: "15 min", rest: "0s", cues: "Downward dog, cobra, pigeon pose, thoracic twists.", breathing: "Deep slow breaths.", mistakes: "Holding breath." }
+        ]
+      }
+    };
+
+    /* =======================================================================
+       3. STATE MANAGEMENT & LOCALSTORAGE PERSISTENCE (SCHEMA v2)
+       ======================================================================= */
+    const STORAGE_KEY = "vegfit_pro_v2_state";
+    const DAYS_LIST = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+
+    function getLocalDateKey(offsetDays = 0) {
+      const d = new Date();
+      d.setDate(d.getDate() + offsetDays);
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+
+    function getTodayWeekday() {
+      return ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][new Date().getDay()];
+    }
+
+    function calcMifflin(p) {
+      const bmr = p.gender === "male"
+        ? 10 * p.weight + 6.25 * p.height - 5 * p.age + 5
+        : 10 * p.weight + 6.25 * p.height - 5 * p.age - 161;
+      const tdee = bmr * Number(p.activity);
+      let cal = Math.round(tdee);
+      if (p.goal === "Fat Loss") cal = Math.max(1400, Math.round(tdee - 450));
+      else if (p.goal === "Body Recomposition") cal = Math.max(1500, Math.round(tdee - 200));
+      else if (p.goal === "Muscle Gain") cal = Math.round(tdee + 300);
+
+      const pro = Math.round(p.weight * (p.goal === "Muscle Gain" ? 1.6 : 1.5));
+      const fat = Math.round((cal * 0.25) / 9);
+      const carbs = Math.max(90, Math.round((cal - pro * 4 - fat * 9) / 4));
+      return { bmr: Math.round(bmr), tdee: Math.round(tdee), cal, pro, carbs, fat, fib: 35 };
+    }
+
+    function createDefaultState() {
+      const profile = {
+        name: "",
+        age: 24,
+        gender: "male",
+        height: 175,
+        weight: 78.0,
+        targetWeight: 70.0,
+        activity: 1.55,
+        goal: "Fat Loss"
+      };
+      const t = calcMifflin(profile);
+      return {
+        version: 2,
+        theme: "light",
+        equipment: "Gym",
+        dietFilter: "All",
+        autoTimer: true,
+        apiKey: "",
+        profile,
+        targets: { cal: t.cal, pro: t.pro, carbs: t.carbs, fat: t.fat, fib: 35 },
+        weightHistory: [
+          { date: getLocalDateKey(-14), weight: 79.4 },
+          { date: getLocalDateKey(-10), weight: 79.0 },
+          { date: getLocalDateKey(-6), weight: 78.5 },
+          { date: getLocalDateKey(-2), weight: 78.2 },
+          { date: getLocalDateKey(0), weight: 78.0 }
+        ],
+        lastBest: {}, // { exerciseName: { weight, reps } }
+        days: {} // keyed by YYYY-MM-DD
+      };
+    }
+
+    let state = (() => {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createDefaultState();
+        const parsed = JSON.parse(raw);
+        if (!parsed || parsed.version !== 2) return createDefaultState();
+        return parsed;
+      } catch {
+        return createDefaultState();
+      }
+    })();
+
+    let activeTab = "today";
+    let selectedWkDay = getTodayWeekday();
+    let expandedExercises = {}; // { "Mon-0": true }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        showToast("Storage full — export backup!", "warn");
+      }
+    }
+
+    function pickSmart3Meals(filter = state.dietFilter) {
+      const filterFn = (list) => {
+        if (filter === "All") return list;
+        const filtered = list.filter(m => m.tags.includes(filter));
+        return filtered.length ? filtered : list;
+      };
+      const bPool = filterFn(MEAL_DB.breakfast);
+      const lPool = filterFn(MEAL_DB.lunch);
+      const dPool = filterFn(MEAL_DB.dinner);
+
+      let best = null, bestDiff = Infinity;
+      for (let i = 0; i < 30; i++) {
+        const b = bPool[Math.floor(Math.random() * bPool.length)];
+        const l = lPool[Math.floor(Math.random() * lPool.length)];
+        const d = dPool[Math.floor(Math.random() * dPool.length)];
+        const diff = Math.abs((b.cal + l.cal + d.cal) - state.targets.cal) +
+                     Math.abs((b.pro + l.pro + d.pro) - state.targets.pro) * 14;
+        if (diff < bestDiff) {
+          bestDiff = diff;
+          best = {
+            breakfast: { ...b, eaten: false },
+            lunch: { ...l, eaten: false },
+            dinner: { ...d, eaten: false }
+          };
+        }
+      }
+      return best;
+    }
+
+    function buildExercisesForDay(day, eq) {
+      const split = SPLIT_SCHEDULE[day] || SPLIT_SCHEDULE.Mon;
+      const lib = EXERCISE_DB[eq] || EXERCISE_DB.Gym;
+      const list = [];
+
+      if (day === "Sun") {
+        (lib.Recovery || []).forEach(ex => list.push(hydrateExercise(ex, "Recovery")));
+        return list;
+      }
+
+      split.muscles.forEach((m, idx) => {
+        const pool = [...(lib[m] || [])];
+        const take = idx < 2 ? 2 : 1;
+        for (let i = 0; i < take && pool.length > 0; i++) {
+          const r = Math.floor(Math.random() * pool.length);
+          list.push(hydrateExercise(pool.splice(r, 1)[0], m));
+        }
+      });
+      return list;
+    }
+
+    function hydrateExercise(ex, muscle) {
+      const lb = state.lastBest[ex.name];
+      const count = Math.max(1, Number(ex.sets) || 3);
+      return {
+        ...ex,
+        muscle,
+        logs: Array.from({ length: count }, () => ({
+          weight: lb ? lb.weight : "",
+          reps: lb ? lb.reps : "",
+          done: false
+        }))
+      };
+    }
+
+    function getTodayData() {
+      const key = getLocalDateKey(0);
+      if (!state.days[key]) {
+        state.days[key] = {
+          meals: pickSmart3Meals(),
+          waterMl: 750,
+          workouts: {}
+        };
+        state.days[key].workouts[getTodayWeekday()] = buildExercisesForDay(getTodayWeekday(), state.equipment);
+        saveState();
+      }
+      return state.days[key];
+    }
+
+    /* =======================================================================
+       4. THEME, NAVIGATION, TOASTS & MODAL HELPERS
+       ======================================================================= */
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      document.getElementById("meta-theme-color").setAttribute("content", theme === "dark" ? "#0B1120" : "#F6F8FA");
+      const btn = document.getElementById("theme-btn");
+      btn.innerHTML = theme === "dark"
+        ? `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2.2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>`
+        : `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
+    }
+
+    function toggleTheme() {
+      state.theme = state.theme === "light" ? "dark" : "light";
+      saveState();
+      applyTheme(state.theme);
+    }
+
+    function switchTab(tab) {
+      activeTab = tab;
+      ["today", "diet", "workout", "progress"].forEach(t => {
+        document.getElementById(`panel-${t}`).classList.toggle("active", t === tab);
+        document.getElementById(`nav-${t}`).classList.toggle("active", t === tab);
+      });
+      document.getElementById("rest-timer-float").classList.toggle("visible", tab === "workout");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      renderAll();
+    }
+
+    function showToast(msg, type = "success") {
+      const stack = document.getElementById("toast-stack");
+      const el = document.createElement("div");
+      el.className = `toast toast-${type}`;
+      el.textContent = msg;
+      stack.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = "0";
+        el.style.transition = "opacity 0.25s ease";
+        setTimeout(() => el.remove(), 260);
+      }, 2600);
+    }
+
+    function openModal({ badge, title, bodyHTML, footHTML }) {
+      document.getElementById("modal-badge").textContent = badge || "VegFit Pro";
+      document.getElementById("modal-title").textContent = title || "";
+      document.getElementById("modal-body").innerHTML = bodyHTML || "";
+      document.getElementById("modal-foot").innerHTML = footHTML || `<button class="btn btn-primary btn-sm" onclick="closeModal()">Done</button>`;
+      document.getElementById("modal-backdrop").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("modal-backdrop").classList.remove("open");
+    }
+
+    function handleBackdropClick(e) {
+      if (e.target.id === "modal-backdrop") closeModal();
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeModal();
+    });
+
+    /* =======================================================================
+       5. GEMINI API HELPER (WITH EXPONENTIAL BACKOFF)
+       ======================================================================= */
+    async function callGemini(payload, retries = 2) {
+      const key = (state.apiKey || "").trim();
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${key}`;
+      let delay = 1000;
+      for (let i = 0; i <= retries; i++) {
+        try {
+          const res = await fetch(url, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          return await res.json();
+        } catch (err) {
+          if (i === retries) throw err;
+          await new Promise(r => setTimeout(r, delay));
+          delay *= 2;
+        }
+      }
+    }
+
+    /* =======================================================================
+       6. RENDER TAB 1: TODAY (DASHBOARD)
+       ======================================================================= */
+    function computeStreak() {
+      let streak = 0;
+      for (let i = 0; i < 30; i++) {
+        const d = state.days[getLocalDateKey(-i)];
+        if (!d) break;
+        const anyMeal = Object.values(d.meals || {}).some(m => m.eaten);
+        const anySet = Object.values(d.workouts || {}).some(arr => arr.some(ex => ex.logs.some(l => l.done)));
+        if (anyMeal || anySet || (d.waterMl || 0) >= 1000) streak++;
+        else if (i > 0) break;
+      }
+      return Math.max(1, streak);
+    }
+
+    function renderHeader() {
+      const hr = new Date().getHours();
+      const greet = hr < 12 ? "Good Morning" : hr < 17 ? "Good Afternoon" : "Good Evening";
+      const namePart = state.profile.name ? `, ${state.profile.name}` : "";
+      const dateStr = new Date().toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short" });
+      document.getElementById("header-greeting").textContent = `${greet}${namePart} • ${dateStr}`;
+      document.getElementById("streak-count").textContent = `${computeStreak()}d`;
+    }
+
+    function renderToday() {
+      const today = getTodayData();
+      const mealsArr = [today.meals.breakfast, today.meals.lunch, today.meals.dinner];
+      const eaten = mealsArr.filter(m => m && m.eaten);
+
+      const cal = eaten.reduce((s, m) => s + Number(m.cal || 0), 0);
+      const pro = eaten.reduce((s, m) => s + Number(m.pro || 0), 0);
+      const carbs = eaten.reduce((s, m) => s + Number(m.carbs || 0), 0);
+      const fat = eaten.reduce((s, m) => s + Number(m.fat || 0), 0);
+      const fib = eaten.reduce((s, m) => s + Number(m.fib || 0), 0);
+
+      const T = state.targets;
+      document.getElementById("dash-goal-sub").textContent = `${state.profile.goal} • Strictly 3 Pure Veg Meals`;
+
+      // Rings
+      const circ = 2 * Math.PI * 41; // 257.61
+      document.getElementById("ring-cal-fill").style.strokeDashoffset = circ - Math.min(1, cal / (T.cal || 1)) * circ;
+      document.getElementById("ring-pro-fill").style.strokeDashoffset = circ - Math.min(1, pro / (T.pro || 1)) * circ;
+
+      document.getElementById("dash-cal-eaten").textContent = cal;
+      document.getElementById("dash-cal-target").textContent = `/ ${T.cal} kcal`;
+      document.getElementById("dash-cal-rem").textContent = cal >= T.cal ? "Target reached!" : `${T.cal - cal} left`;
+
+      document.getElementById("dash-pro-eaten").textContent = `${pro}g`;
+      document.getElementById("dash-pro-target").textContent = `/ ${T.pro}g`;
+      document.getElementById("dash-pro-rem").textContent = pro >= T.pro ? "Goal hit!" : `${T.pro - pro}g left`;
+
+      // Macro bars
+      document.getElementById("dash-carbs-txt").textContent = `${carbs}/${T.carbs}g`;
+      document.getElementById("dash-fats-txt").textContent = `${fat}/${T.fat}g`;
+      document.getElementById("dash-fiber-txt").textContent = `${fib}/${T.fib || 35}g`;
+      document.getElementById("dash-carbs-bar").style.width = `${Math.min(100, Math.round((carbs / (T.carbs || 1)) * 100))}%`;
+      document.getElementById("dash-fats-bar").style.width = `${Math.min(100, Math.round((fat / (T.fat || 1)) * 100))}%`;
+      document.getElementById("dash-fiber-bar").style.width = `${Math.min(100, Math.round((fib / (T.fib || 35)) * 100))}%`;
+
+      // Quick 3-Meal Checklist
+      const slots = [
+        { k: "breakfast", lbl: "Breakfast", m: today.meals.breakfast },
+        { k: "lunch", lbl: "Lunch", m: today.meals.lunch },
+        { k: "dinner", lbl: "Dinner", m: today.meals.dinner }
+      ];
+      document.getElementById("dash-meals-list").innerHTML = slots.map(s => `
+        <div class="quick-meal-row ${s.m.eaten ? "eaten" : ""}">
+          <div style="display: flex; align-items: center; gap: 11px; min-width: 0; flex: 1;">
+            <button class="check-circle ${s.m.eaten ? "checked" : ""}" onclick="toggleMealEaten('${s.k}')" aria-label="Mark ${s.lbl} eaten">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+            </button>
+            <div style="min-width: 0;">
+              <div style="font-size: 10px; font-weight: 800; text-transform: uppercase; color: var(--primary);">${s.lbl}</div>
+              <div style="font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; ${s.m.eaten ? "text-decoration: line-through;" : ""}">${s.m.name}</div>
+            </div>
+          </div>
+          <div class="tabular" style="text-align: right; flex-shrink: 0;">
+            <div style="font-size: 12px; font-weight: 800;">${s.m.cal} kcal</div>
+            <div style="font-size: 11px; font-weight: 700; color: var(--amber);">${s.m.pro}g Pro</div>
+          </div>
+        </div>
+      `).join("");
+
+      // Today's Workout Summary
+      const wkDay = getTodayWeekday();
+      if (!today.workouts[wkDay]) {
+        today.workouts[wkDay] = buildExercisesForDay(wkDay, state.equipment);
+        saveState();
+      }
+      const exs = today.workouts[wkDay];
+      let totalSets = 0, doneSets = 0;
+      exs.forEach(ex => ex.logs.forEach(l => { totalSets++; if (l.done) doneSets++; }));
+      const wkPct = totalSets ? Math.round((doneSets / totalSets) * 100) : 0;
+
+      document.getElementById("dash-wk-day").textContent = `${wkDay} Split`;
+      document.getElementById("dash-wk-eq").textContent = state.equipment;
+      document.getElementById("dash-wk-title").textContent = SPLIT_SCHEDULE[wkDay].title;
+      document.getElementById("dash-wk-pct").textContent = `${wkPct}% (${doneSets}/${totalSets} sets)`;
+      document.getElementById("dash-wk-bar").style.width = `${wkPct}%`;
+
+      // Hydration
+      const ml = today.waterMl || 0;
+      const glasses = Math.round(ml / 250);
+      document.getElementById("dash-water-sub").textContent = `${(ml / 1000).toFixed(2)}L / 3.00L (${glasses} / 12 glasses)`;
+      document.getElementById("dash-water-bar").style.width = `${Math.min(100, Math.round((ml / 3000) * 100))}%`;
+    }
+
+    function updateWater(delta) {
+      const today = getTodayData();
+      today.waterMl = Math.max(0, Math.min(6000, (today.waterMl || 0) + delta));
+      saveState();
+      renderToday();
+    }
+
+    /* =======================================================================
+       7. RENDER & LOGIC TAB 2: DIET (STRICTLY 3 MEALS ONLY)
+       ======================================================================= */
+    function setDietFilter(f) {
+      state.dietFilter = f;
+      saveState();
+      renderDiet();
+    }
+
+    function renderDiet() {
+      const today = getTodayData();
+      const filterBtns = document.querySelectorAll("#diet-filters .pill-btn");
+      const map = ["All", "High-Protein", "Quick/Budget", "Vegan"];
+      filterBtns.forEach((b, i) => b.classList.toggle("active", map[i] === state.dietFilter));
+
+      const slots = [
+        { k: "breakfast", lbl: "Breakfast", badge: "badge-amber" },
+        { k: "lunch", lbl: "Lunch", badge: "badge-green" },
+        { k: "dinner", lbl: "Dinner", badge: "badge-purple" }
+      ];
+
+      let pCal = 0, pPro = 0, eCal = 0, ePro = 0;
+      document.getElementById("diet-cards-list").innerHTML = slots.map(s => {
+        const m = today.meals[s.k];
+        pCal += Number(m.cal || 0); pPro += Number(m.pro || 0);
+        if (m.eaten) { eCal += Number(m.cal || 0); ePro += Number(m.pro || 0); }
+
+        return `
+          <div class="meal-card ${m.eaten ? "eaten" : ""}">
+            <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;">
+              <div>
+                <div style="display: flex; align-items: center; gap: 6px; margin-bottom: 6px;">
+                  <span class="badge ${s.badge}">${s.lbl}</span>
+                  <span style="font-size: 11px; color: var(--text-secondary); font-weight: 600;">⏱ ${m.prep || "15m"}</span>
+                </div>
+                <h3 style="font-size: 15px; font-weight: 800; margin: 0; ${m.eaten ? "text-decoration: line-through; opacity: 0.7;" : ""}">${m.name}</h3>
+                <p class="card-sub" style="margin-top: 4px;">${m.portion || ""}</p>
+              </div>
+              <button class="btn btn-xs ${m.eaten ? "btn-primary" : "btn-subtle"}" onclick="toggleMealEaten('${s.k}')" style="flex-shrink: 0;">
+                ${m.eaten ? "✓ Eaten" : "Mark Eaten"}
+              </button>
+            </div>
+
+            <div class="macro-chips tabular">
+              <span class="macro-chip cal">${m.cal} kcal</span>
+              <span class="macro-chip pro">${m.pro}g Protein</span>
+              <span class="macro-chip">C: ${m.carbs}g</span>
+              <span class="macro-chip">F: ${m.fat}g</span>
+            </div>
+
+            <div class="meal-actions">
+              <button class="btn btn-soft btn-xs" onclick="openRecipeModal('${s.k}')">Recipe</button>
+              <button class="btn btn-subtle btn-xs" onclick="swapSingleMeal('${s.k}')">↻ Swap</button>
+              <button class="btn btn-subtle btn-xs" onclick="openBrowseMealModal('${s.k}')">Browse</button>
+              <button class="btn btn-subtle btn-xs" onclick="openCustomMealModal('${s.k}')">Custom</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("diet-planned-txt").textContent = `${pCal} kcal • ${pPro}g Pro`;
+      document.getElementById("diet-eaten-txt").textContent = `${eCal} kcal • ${ePro}g Pro`;
+    }
+
+    function toggleMealEaten(slot) {
+      const today = getTodayData();
+      today.meals[slot].eaten = !today.meals[slot].eaten;
+      saveState();
+      renderAll();
+      if (today.meals[slot].eaten) showToast(`${slot.charAt(0).toUpperCase() + slot.slice(1)} logged!`);
+    }
+
+    function smartShuffleDay() {
+      const today = getTodayData();
+      today.meals = pickSmart3Meals(state.dietFilter);
+      saveState();
+      renderAll();
+      showToast("Smart-shuffled 3 Indian Veg meals!");
+    }
+
+    function swapSingleMeal(slot) {
+      const today = getTodayData();
+      const curName = today.meals[slot].name;
+      let pool = MEAL_DB[slot].filter(m => m.name !== curName);
+      if (state.dietFilter !== "All") {
+        const fp = pool.filter(m => m.tags.includes(state.dietFilter));
+        if (fp.length) pool = fp;
+      }
+      const next = pool[Math.floor(Math.random() * pool.length)];
+      today.meals[slot] = { ...next, eaten: false };
+      saveState();
+      renderAll();
+      showToast(`Swapped ${slot}!`, "info");
+    }
+
+    function openRecipeModal(slot) {
+      const m = getTodayData().meals[slot];
+      const ingHTML = (m.ingredients || []).map(i => `<li style="margin-bottom: 4px;">${i}</li>`).join("");
+      const stepHTML = (m.steps || []).map((st, idx) => `<li style="margin-bottom: 6px;">${st}</li>`).join("");
+      openModal({
+        badge: `${slot.toUpperCase()} RECIPE • ${m.prep || "15m"}`,
+        title: m.name,
+        bodyHTML: `
+          <div style="padding: 12px; border-radius: 14px; background-color: var(--bg-subtle); font-size: 12px;">
+            <strong>Portion:</strong> ${m.portion}<br/>
+            <span class="tabular" style="color: var(--primary); font-weight: 700;">${m.cal} kcal • ${m.pro}g Pro • ${m.carbs}g Carbs • ${m.fat}g Fat</span>
+          </div>
+          <div>
+            <div class="field-label">Ingredients</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 13px; color: var(--text-secondary);">${ingHTML || "<li>Standard household ingredients</li>"}</ul>
+          </div>
+          <div>
+            <div class="field-label">Steps</div>
+            <ol style="margin: 0; padding-left: 18px; font-size: 13px; color: var(--text-secondary);">${stepHTML || "<li>Cook fresh with minimal oil and Indian spices.</li>"}</ol>
+          </div>
+          <div id="ai-chef-box"></div>
+        `,
+        footHTML: `
+          <button class="btn btn-soft btn-sm" onclick="fetchAIChefTip('${m.name.replace(/'/g, "")}')">✨ AI Chef Tip</button>
+          <button class="btn btn-primary btn-sm" onclick="closeModal()">Done</button>
+        `
+      });
+    }
+
+    async function fetchAIChefTip(mealName) {
+      const box = document.getElementById("ai-chef-box");
+      box.innerHTML = `<div style="font-size: 12px; color: var(--primary); font-weight: 700;">Asking AI Chef...</div>`;
+      try {
+        const res = await callGemini({
+          contents: [{ parts: [{ text: `Give 2 short Indian home-cooking tips to make "${mealName}" tastier and higher protein (under 55 words, plain text).` }] }]
+        });
+        const txt = res?.candidates?.[0]?.content?.parts?.[0]?.text || "Use fresh spices and roast paneer lightly for best texture.";
+        box.innerHTML = `<div style="padding: 12px; border-radius: 14px; background-color: var(--primary-soft); color: var(--primary-text); font-size: 12px;"><strong>✨ AI Chef Tip:</strong><br/>${txt.replace(/\*\*/g, "")}</div>`;
+      } catch {
+        box.innerHTML = `<div style="font-size: 12px; color: var(--amber);">Offline mode — roast spices on low flame and add roasted jeera + lemon for extra flavor!</div>`;
+      }
+    }
+
+    function openBrowseMealModal(slot) {
+      const renderList = (q = "") => {
+        const ql = q.toLowerCase();
+        const items = MEAL_DB[slot].filter(m => m.name.toLowerCase().includes(ql) || m.portion.toLowerCase().includes(ql));
+        return items.map(m => `
+          <div onclick="selectBrowsedMeal('${slot}', '${m.id}')" style="padding: 11px 12px; border-radius: 14px; background-color: var(--bg-subtle); cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 10px;">
+            <div>
+              <div style="font-size: 13px; font-weight: 700;">${m.name}</div>
+              <div style="font-size: 11px; color: var(--text-secondary);">${m.portion}</div>
+            </div>
+            <div class="tabular" style="text-align: right; flex-shrink: 0;">
+              <div style="font-size: 12px; font-weight: 800;">${m.cal} kcal</div>
+              <div style="font-size: 11px; font-weight: 700; color: var(--amber);">${m.pro}g P</div>
+            </div>
+          </div>
+        `).join("") || `<div style="font-size: 12px; color: var(--text-secondary); text-align: center; padding: 16px;">No matching meals found.</div>`;
+      };
+
+      openModal({
+        badge: `BROWSE ${slot.toUpperCase()}`,
+        title: `Pick a ${slot.charAt(0).toUpperCase() + slot.slice(1)}`,
+        bodyHTML: `
+          <input id="browse-search" type="text" class="input" placeholder="Search paneer, soya, oats, dal..." oninput="document.getElementById('browse-list').innerHTML = window._renderBrowseList(this.value)" />
+          <div id="browse-list" style="display: flex; flex-direction: column; gap: 8px; max-height: 50vh; overflow-y: auto;">${renderList("")}</div>
+        `,
+        footHTML: `<button class="btn btn-subtle btn-sm" onclick="closeModal()">Cancel</button>`
+      });
+      window._renderBrowseList = renderList;
+    }
+
+    function selectBrowsedMeal(slot, id) {
+      const found = MEAL_DB[slot].find(m => m.id === id);
+      if (!found) return;
+      getTodayData().meals[slot] = { ...found, eaten: false };
+      saveState();
+      closeModal();
+      renderAll();
+      showToast(`Updated ${slot}!`);
+    }
+
+    function openCustomMealModal(slot) {
+      const m = getTodayData().meals[slot];
+      openModal({
+        badge: `CUSTOM ${slot.toUpperCase()}`,
+        title: `Edit ${slot.charAt(0).toUpperCase() + slot.slice(1)}`,
+        bodyHTML: `
+          <div><label class="field-label">Meal Name</label><input id="cm-name" class="input" value="${m.name.replace(/"/g, "&quot;")}" /></div>
+          <div><label class="field-label">Serving / Portion</label><input id="cm-portion" class="input" value="${(m.portion || "").replace(/"/g, "&quot;")}" /></div>
+          <div class="grid-2">
+            <div><label class="field-label">Calories</label><input id="cm-cal" type="number" class="input" value="${m.cal}" /></div>
+            <div><label class="field-label">Protein (g)</label><input id="cm-pro" type="number" class="input" value="${m.pro}" /></div>
+            <div><label class="field-label">Carbs (g)</label><input id="cm-carbs" type="number" class="input" value="${m.carbs}" /></div>
+            <div><label class="field-label">Fats (g)</label><input id="cm-fat" type="number" class="input" value="${m.fat}" /></div>
+          </div>
+        `,
+        footHTML: `
+          <button class="btn btn-subtle btn-sm" onclick="closeModal()">Cancel</button>
+          <button class="btn btn-primary btn-sm" onclick="saveCustomMeal('${slot}')">Save Meal</button>
+        `
+      });
+    }
+
+    function saveCustomMeal(slot) {
+      const name = document.getElementById("cm-name").value.trim();
+      if (!name) return showToast("Enter a meal name", "warn");
+      getTodayData().meals[slot] = {
+        id: "custom-" + Date.now(),
+        name,
+        portion: document.getElementById("cm-portion").value.trim() || "Custom serving",
+        cal: Number(document.getElementById("cm-cal").value) || 0,
+        pro: Number(document.getElementById("cm-pro").value) || 0,
+        carbs: Number(document.getElementById("cm-carbs").value) || 0,
+        fat: Number(document.getElementById("cm-fat").value) || 0,
+        fib: 8,
+        prep: "Custom",
+        ingredients: ["Custom user ingredients"],
+        steps: ["Prepare as preferred."],
+        eaten: false
+      };
+      saveState();
+      closeModal();
+      renderAll();
+      showToast(`Custom ${slot} saved!`);
+    }
+
+    function openAIDietModal() {
+      openModal({
+        badge: "AI 3-MEAL PLANNER",
+        title: "Generate Pure Veg Indian Plan",
+        bodyHTML: `
+          <p class="card-sub">Generates strictly 3 meals (Breakfast, Lunch, Dinner) matched to your ~${state.targets.cal} kcal & ${state.targets.pro}g protein targets.</p>
+          <div>
+            <label class="field-label">Ingredients at home or preferences (Optional)</label>
+            <textarea id="ai-ing-input" rows="3" class="input" placeholder="e.g., paneer, dahi, oats, besan, soya chunks — quick & budget friendly"></textarea>
+          </div>
+          <div id="ai-diet-status" style="font-size: 12px; font-weight: 700; color: var(--primary);"></div>
+        `,
+        footHTML: `
+          <button class="btn btn-subtle btn-sm" onclick="closeModal()">Cancel</button>
+          <button id="btn-run-ai-diet" class="btn btn-primary btn-sm" onclick="runAIDietGenerator()">✨ Generate 3 Meals</button>
+        `
+      });
+    }
+
+    async function runAIDietGenerator() {
+      const btn = document.getElementById("btn-run-ai-diet");
+      const status = document.getElementById("ai-diet-status");
+      const notes = document.getElementById("ai-ing-input").value.trim();
+      btn.disabled = true;
+      status.textContent = "Crafting your 3-meal Indian Pure Veg plan...";
+
+      const mealSchema = {
+        type: "OBJECT",
+        properties: {
+          name: { type: "STRING" },
+          portion: { type: "STRING" },
+          cal: { type: "INTEGER" },
+          pro: { type: "INTEGER" },
+          carbs: { type: "INTEGER" },
+          fat: { type: "INTEGER" },
+          fib: { type: "INTEGER" },
+          prep: { type: "STRING" },
+          ingredients: { type: "ARRAY", items: { type: "STRING" } },
+          steps: { type: "ARRAY", items: { type: "STRING" } }
+        },
+        required: ["name", "portion", "cal", "pro", "carbs", "fat", "fib", "prep", "ingredients", "steps"]
+      };
+
+      const prompt = `Create a 100% Pure Vegetarian (NO eggs, NO meat, NO fish) Indian 3-meal plan (STRICTLY ONLY breakfast, lunch, dinner) matching ~${state.targets.cal} kcal and ~${state.targets.pro}g protein. Filter: ${state.dietFilter}. User notes: ${notes || "Authentic Indian home-cooked high-protein meals"}. Return strict JSON.`;
+
+      try {
+        const res = await callGemini({
+          contents: [{ parts: [{ text: prompt }] }],
+          generationConfig: {
+            responseMimeType: "application/json",
+            responseSchema: {
+              type: "OBJECT",
+              properties: { breakfast: mealSchema, lunch: mealSchema, dinner: mealSchema },
+              required: ["breakfast", "lunch", "dinner"]
+            }
+          }
+        });
+        const parsed = JSON.parse(res?.candidates?.[0]?.content?.parts?.[0]?.text);
+        getTodayData().meals = {
+          breakfast: { ...parsed.breakfast, eaten: false },
+          lunch: { ...parsed.lunch, eaten: false },
+          dinner: { ...parsed.dinner, eaten: false }
+        };
+        saveState();
+        closeModal();
+        renderAll();
+        showToast("AI 3-Meal Plan applied!");
+      } catch {
+        smartShuffleDay();
+        closeModal();
+        showToast("AI offline — Smart-shuffled 3 meals locally!", "warn");
+      }
+    }
+
+    /* =======================================================================
+       8. RENDER & LOGIC TAB 3: WORKOUT SPLIT & SET LOGGER
+       ======================================================================= */
+    function setEquipment(eq) {
+      if (state.equipment === eq) return;
+      state.equipment = eq;
+      const today = getTodayData();
+      today.workouts[selectedWkDay] = buildExercisesForDay(selectedWkDay, eq);
+      saveState();
+      renderAll();
+      showToast(`Switched to ${eq} workouts`, "info");
+    }
+
+    function selectWkDay(day) {
+      selectedWkDay = day;
+      renderWorkout();
+    }
+
+    function toggleAutoTimer(val) {
+      state.autoTimer = val;
+      saveState();
+    }
+
+    function renderWorkout() {
+      document.getElementById("eq-gym").classList.toggle("active", state.equipment === "Gym");
+      document.getElementById("eq-home").classList.toggle("active", state.equipment === "Home");
+      document.getElementById("auto-timer-toggle").checked = !!state.autoTimer;
+
+      const todayShort = getTodayWeekday();
+      document.getElementById("wk-day-strip").innerHTML = DAYS_LIST.map(d => `
+        <button class="pill-btn ${d === selectedWkDay ? "active" : ""}" onclick="selectWkDay('${d}')">
+          ${d}${d === todayShort ? " •" : ""}
+        </button>
+      `).join("");
+
+      const split = SPLIT_SCHEDULE[selectedWkDay];
+      document.getElementById("wk-split-sub").textContent = `${selectedWkDay} • ${split.title}`;
+
+      const today = getTodayData();
+      if (!today.workouts[selectedWkDay]) {
+        today.workouts[selectedWkDay] = buildExercisesForDay(selectedWkDay, state.equipment);
+        saveState();
+      }
+
+      const exs = today.workouts[selectedWkDay];
+      document.getElementById("wk-exercises-list").innerHTML = exs.map((ex, idx) => {
+        const key = `${selectedWkDay}-${idx}`;
+        const isOpen = expandedExercises[key] !== false; // Expanded by default for fast logging
+        const lb = state.lastBest[ex.name];
+        const doneCount = ex.logs.filter(l => l.done).length;
+
+        return `
+          <div class="card" style="padding: 15px;">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;">
+              <div onclick="toggleExExpand('${key}')" style="cursor: pointer; flex: 1;">
+                <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 5px;">
+                  <span class="badge badge-blue">${ex.muscle}</span>
+                  ${lb && lb.weight ? `<span class="badge badge-amber tabular">Best: ${lb.weight}kg × ${lb.reps || ex.reps}</span>` : ""}
+                </div>
+                <h3 style="font-size: 15px; font-weight: 800; margin: 0;">${ex.name}</h3>
+                <p class="card-sub tabular">${ex.sets} sets × ${ex.reps} • Rest ${ex.rest || "60s"} • ${doneCount}/${ex.logs.length} done</p>
+              </div>
+              <div style="display: flex; gap: 5px; flex-shrink: 0;">
+                <button class="btn btn-soft btn-xs" onclick="openFormGuide(${idx})">Form</button>
+                <button class="btn btn-subtle btn-xs" onclick="swapExercise(${idx})" title="Swap Exercise">↻</button>
+              </div>
+            </div>
+
+            ${isOpen ? `
+              <div class="set-table">
+                <div class="set-row head">
+                  <span>Set</span>
+                  <span style="text-align: center;">Weight (kg)</span>
+                  <span style="text-align: center;">Reps</span>
+                  <span style="text-align: center;">Done</span>
+                </div>
+                ${ex.logs.map((set, sIdx) => `
+                  <div class="set-row">
+                    <span class="tabular" style="font-size: 12px; font-weight: 700; color: var(--text-secondary);">#${sIdx + 1}</span>
+                    <input type="number" step="0.5" class="set-input tabular" placeholder="kg" value="${set.weight}" onchange="updateSetField(${idx}, ${sIdx}, 'weight', this.value)" />
+                    <input type="text" class="set-input tabular" placeholder="${ex.reps}" value="${set.reps}" onchange="updateSetField(${idx}, ${sIdx}, 'reps', this.value)" />
+                    <button class="set-check-btn ${set.done ? "done" : ""}" onclick="toggleSetDone(${idx}, ${sIdx})" aria-label="Complete set">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                    </button>
+                  </div>
+                `).join("")}
+                <button class="btn btn-subtle btn-xs" style="margin-top: 4px; width: 100%;" onclick="addSetToExercise(${idx})">+ Add Set</button>
+              </div>
+            ` : ""}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function toggleExExpand(key) {
+      expandedExercises[key] = expandedExercises[key] === false ? true : false;
+      renderWorkout();
+    }
+
+    function updateSetField(exIdx, sIdx, field, val) {
+      const ex = getTodayData().workouts[selectedWkDay][exIdx];
+      ex.logs[sIdx][field] = val;
+      if (ex.logs[sIdx].weight) {
+        const curW = parseFloat(ex.logs[sIdx].weight) || 0;
+        const prevW = parseFloat(state.lastBest[ex.name]?.weight) || 0;
+        if (curW >= prevW) {
+          state.lastBest[ex.name] = { weight: ex.logs[sIdx].weight, reps: ex.logs[sIdx].reps || ex.reps };
+        }
+      }
+      saveState();
+    }
+
+    function toggleSetDone(exIdx, sIdx) {
+      const ex = getTodayData().workouts[selectedWkDay][exIdx];
+      const set = ex.logs[sIdx];
+      set.done = !set.done;
+      saveState();
+      renderWorkout();
+      renderToday();
+      if (set.done) {
+        showToast("Set saved!");
+        if (state.autoTimer) {
+          const sec = parseInt(ex.rest, 10) || 60;
+          setTimerPreset(sec);
+          startTimer();
+        }
+      }
+    }
+
+    function addSetToExercise(exIdx) {
+      const ex = getTodayData().workouts[selectedWkDay][exIdx];
+      const last = ex.logs[ex.logs.length - 1] || { weight: "", reps: "" };
+      ex.logs.push({ weight: last.weight, reps: last.reps, done: false });
+      saveState();
+      renderWorkout();
+    }
+
+    function swapExercise(exIdx) {
+      const today = getTodayData();
+      const cur = today.workouts[selectedWkDay][exIdx];
+      const lib = EXERCISE_DB[state.equipment] || EXERCISE_DB.Gym;
+      const pool = (lib[cur.muscle] || []).filter(e => e.name !== cur.name);
+      if (!pool.length) return showToast("No alternate exercise in this group", "info");
+      const next = pool[Math.floor(Math.random() * pool.length)];
+      today.workouts[selectedWkDay][exIdx] = hydrateExercise(next, cur.muscle);
+      saveState();
+      renderWorkout();
+      showToast(`Swapped to ${next.name}`, "info");
+    }
+
+    function openFormGuide(exIdx) {
+      const ex = getTodayData().workouts[selectedWkDay][exIdx];
+      openModal({
+        badge: `FORM GUIDE • ${ex.muscle}`,
+        title: ex.name,
+        bodyHTML: `
+          <div style="padding: 12px; border-radius: 14px; background-color: var(--bg-subtle); font-size: 13px;">
+            <div class="field-label">Step-by-Step Cues</div>
+            <p style="margin: 0;">${ex.cues || "Perform with slow, controlled form through full range of motion."}</p>
+          </div>
+          <div style="font-size: 13px;">
+            <div class="field-label">Breathing</div>
+            <p style="margin: 0; color: var(--text-secondary);">${ex.breathing || "Inhale on lowering, exhale on exertion."}</p>
+          </div>
+          <div style="font-size: 13px;">
+            <div class="field-label">Common Mistakes</div>
+            <p style="margin: 0; color: var(--text-secondary);">${ex.mistakes || "Using momentum or rushing reps."}</p>
+          </div>
+          <div id="ai-coach-box"></div>
+        `,
+        footHTML: `
+          <button class="btn btn-soft btn-sm" onclick="askAICoach('${ex.name.replace(/'/g, "")}')">✨ Ask AI Coach</button>
+          <button class="btn btn-primary btn-sm" onclick="closeModal()">Got It</button>
+        `
+      });
+    }
+
+    async function askAICoach(exName) {
+      const box = document.getElementById("ai-coach-box");
+      box.innerHTML = `<div style="font-size: 12px; color: var(--primary); font-weight: 700;">Asking AI Strength Coach...</div>`;
+      try {
+        const res = await callGemini({
+          contents: [{ parts: [{ text: `Give 2 short pro biomechanics & progressive overload tips for "${exName}" (under 55 words, plain text).` }] }]
+        });
+        const txt = res?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+        box.innerHTML = `<div style="padding: 12px; border-radius: 14px; background-color: var(--primary-soft); color: var(--primary-text); font-size: 12px;"><strong>✨ AI Coach:</strong><br/>${txt.replace(/\*\*/g, "")}</div>`;
+      } catch {
+        box.innerHTML = `<div style="font-size: 12px; color: var(--amber);">Offline — control a 2-second eccentric and add 2.5kg once you hit the top of your rep range!</div>`;
+      }
+    }
+
+    function openCustomExerciseModal() {
+      openModal({
+        badge: "CUSTOM EXERCISE",
+        title: `Add to ${selectedWkDay} Workout`,
+        bodyHTML: `
+          <div><label class="field-label">Exercise Name</label><input id="ce-name" class="input" placeholder="e.g., Cable Lateral Raises" /></div>
+          <div class="grid-2">
+            <div><label class="field-label">Muscle Group</label><input id="ce-muscle" class="input" placeholder="e.g., Shoulders" /></div>
+            <div><label class="field-label">Sets</label><input id="ce-sets" type="number" class="input" value="3" /></div>
+            <div><label class="field-label">Target Reps</label><input id="ce-reps" class="input" value="10-12" /></div>
+            <div><label class="field-label">Rest</label><input id="ce-rest" class="input" value="60s" /></div>
+          </div>
+        `,
+        footHTML: `
+          <button class="btn btn-subtle btn-sm" onclick="closeModal()">Cancel</button>
+          <button class="btn btn-primary btn-sm" onclick="saveCustomExercise()">Add Exercise</button>
+        `
+      });
+    }
+
+    function saveCustomExercise() {
+      const name = document.getElementById("ce-name").value.trim();
+      if (!name) return showToast("Enter exercise name", "warn");
+      const ex = hydrateExercise({
+        name,
+        sets: Number(document.getElementById("ce-sets").value) || 3,
+        reps: document.getElementById("ce-reps").value.trim() || "10-12",
+        rest: document.getElementById("ce-rest").value.trim() || "60s",
+        cues: "Focus on clean form and progressive overload."
+      }, document.getElementById("ce-muscle").value.trim() || "Custom");
+      getTodayData().workouts[selectedWkDay].push(ex);
+      saveState();
+      closeModal();
+      renderWorkout();
+      showToast("Custom exercise added!");
+    }
+
+    async function smartOrAIRandomizeWorkout() {
+      const btn = document.getElementById("btn-ai-wk");
+      btn.disabled = true;
+      btn.textContent = "Generating...";
+      const split = SPLIT_SCHEDULE[selectedWkDay];
+      try {
+        const res = await callGemini({
+          contents: [{ parts: [{ text: `Generate 5 strength exercises for ${selectedWkDay} (${split.title}) using ${state.equipment} equipment. Return strict JSON array.` }] }],
+          generationConfig: {
+            responseMimeType: "application/json",
+            responseSchema: {
+              type: "ARRAY",
+              items: {
+                type: "OBJECT",
+                properties: {
+                  name: { type: "STRING" },
+                  muscle: { type: "STRING" },
+                  sets: { type: "INTEGER" },
+                  reps: { type: "STRING" },
+                  rest: { type: "STRING" },
+                  cues: { type: "STRING" },
+                  breathing: { type: "STRING" },
+                  mistakes: { type: "STRING" }
+                },
+                required: ["name", "muscle", "sets", "reps", "rest", "cues"]
+              }
+            }
+          }
+        });
+        const parsed = JSON.parse(res?.candidates?.[0]?.content?.parts?.[0]?.text);
+        getTodayData().workouts[selectedWkDay] = parsed.map(ex => hydrateExercise(ex, ex.muscle));
+        saveState();
+        renderWorkout();
+        showToast("AI Workout refreshed!");
+      } catch {
+        getTodayData().workouts[selectedWkDay] = buildExercisesForDay(selectedWkDay, state.equipment);
+        saveState();
+        renderWorkout();
+        showToast("Shuffled local workout!", "info");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "✨ Smart / AI Shuffle";
+      }
+    }
+
+    /* =======================================================================
+       9. FLOATING REST TIMER + WEB AUDIO API CHIME
+       ======================================================================= */
+    let timerTotal = 60, timerLeft = 60, timerId = null;
+
+    function renderTimer() {
+      const m = String(Math.floor(timerLeft / 60)).padStart(2, "0");
+      const s = String(timerLeft % 60).padStart(2, "0");
+      document.getElementById("timer-display").textContent = `${m}:${s}`;
+      document.getElementById("timer-bar").style.width = `${Math.max(0, (timerLeft / (timerTotal || 1)) * 100)}%`;
+      document.getElementById("timer-toggle").textContent = timerId ? "Pause" : "Start";
+    }
+
+    function playChime() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        [523.25, 659.25, 783.99].forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, ctx.currentTime + i * 0.12);
+          g.gain.setValueAtTime(0.18, ctx.currentTime + i * 0.12);
+          g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.12 + 0.35);
+          osc.connect(g); g.connect(ctx.destination);
+          osc.start(ctx.currentTime + i * 0.12);
+          osc.stop(ctx.currentTime + i * 0.12 + 0.36);
+        });
+      } catch {}
+    }
+
+    function setTimerPreset(sec) {
+      clearInterval(timerId); timerId = null;
+      timerTotal = sec; timerLeft = sec;
+      renderTimer();
+    }
+
+    function addTimerSec(sec) {
+      timerTotal += sec; timerLeft += sec;
+      renderTimer();
+    }
+
+    function startTimer() {
+      if (timerId) return;
+      if (timerLeft <= 0) timerLeft = timerTotal;
+      timerId = setInterval(() => {
+        timerLeft--;
+        renderTimer();
+        if (timerLeft <= 0) {
+          clearInterval(timerId); timerId = null;
+          renderTimer();
+          playChime();
+          showToast("Rest complete! Crush the next set!");
+        }
+      }, 1000);
+      renderTimer();
+    }
+
+    function toggleTimer() {
+      if (timerId) { clearInterval(timerId); timerId = null; renderTimer(); }
+      else startTimer();
+    }
+
+    function resetTimer() {
+      clearInterval(timerId); timerId = null;
+      timerLeft = timerTotal;
+      renderTimer();
+    }
+
+    /* =======================================================================
+       10. RENDER & LOGIC TAB 4: PROGRESS, PROFILE & BACKUP
+       ======================================================================= */
+    function renderProgress() {
+      // Populate Profile Inputs
+      const p = state.profile;
+      document.getElementById("p-name").value = p.name || "";
+      document.getElementById("p-age").value = p.age;
+      document.getElementById("p-gender").value = p.gender;
+      document.getElementById("p-height").value = p.height;
+      document.getElementById("p-weight").value = p.weight;
+      document.getElementById("p-target-wt").value = p.targetWeight;
+      document.getElementById("p-goal").value = p.goal;
+      document.getElementById("p-activity").value = String(p.activity);
+
+      // Calculated Preview
+      const c = calcMifflin(p);
+      document.getElementById("calc-preview-box").innerHTML = `
+        <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+          <span style="color: var(--text-secondary);">BMR: <strong>${c.bmr}</strong> • TDEE: <strong>${c.tdee}</strong></span>
+          <span style="color: var(--primary); font-weight: 800;">${c.cal} kcal</span>
+        </div>
+        <div style="color: var(--text-secondary);">Recommended: <strong style="color: var(--amber);">${c.pro}g Pro</strong> • <strong>${c.carbs}g Carbs</strong> • <strong>${c.fat}g Fat</strong></div>
+      `;
+
+      // Manual Targets
+      document.getElementById("t-cal").value = state.targets.cal;
+      document.getElementById("t-pro").value = state.targets.pro;
+      document.getElementById("t-carbs").value = state.targets.carbs;
+      document.getElementById("t-fats").value = state.targets.fat;
+      document.getElementById("api-key-input").value = state.apiKey || "";
+      document.getElementById("wt-input-date").value = getLocalDateKey(0);
+
+      renderWeightSection();
+      renderConsistencyChart();
+    }
+
+    function applyCalculatedTargets() {
+      const p = state.profile;
+      p.name = document.getElementById("p-name").value.trim();
+      p.age = Number(document.getElementById("p-age").value) || 24;
+      p.gender = document.getElementById("p-gender").value;
+      p.height = Number(document.getElementById("p-height").value) || 175;
+      p.weight = Number(document.getElementById("p-weight").value) || 75;
+      p.targetWeight = Number(document.getElementById("p-target-wt").value) || 70;
+      p.goal = document.getElementById("p-goal").value;
+      p.activity = Number(document.getElementById("p-activity").value) || 1.55;
+
+      const c = calcMifflin(p);
+      state.targets = { cal: c.cal, pro: c.pro, carbs: c.carbs, fat: c.fat, fib: 35 };
+      saveState();
+      renderAll();
+      showToast(`Targets updated: ${c.cal} kcal • ${c.pro}g Pro`);
+    }
+
+    function saveManualTargets() {
+      state.targets.cal = Number(document.getElementById("t-cal").value) || 1950;
+      state.targets.pro = Number(document.getElementById("t-pro").value) || 115;
+      state.targets.carbs = Number(document.getElementById("t-carbs").value) || 210;
+      state.targets.fat = Number(document.getElementById("t-fats").value) || 55;
+      saveState();
+      renderAll();
+      showToast("Manual targets saved!");
+    }
+
+    function renderWeightSection() {
+      const hist = [...state.weightHistory].sort((a, b) => a.date.localeCompare(b.date));
+      const cur = hist.length ? hist[hist.length - 1].weight : state.profile.weight;
+      const first = hist.length ? hist[0].weight : cur;
+      const chg = (cur - first).toFixed(1);
+      const toGoal = (cur - state.profile.targetWeight).toFixed(1);
+
+      document.getElementById("wt-goal-badge").textContent = `Goal: ${state.profile.targetWeight} kg`;
+      document.getElementById("wt-stat-cur").textContent = `${cur} kg`;
+      document.getElementById("wt-stat-chg").textContent = `${chg > 0 ? "+" : ""}${chg} kg`;
+      document.getElementById("wt-stat-rem").textContent = `${Math.abs(toGoal)} kg`;
+
+      // SVG Line Chart with Area Fill
+      const w = 380, h = 155, padX = 28, padY = 22;
+      const vals = hist.map(e => e.weight);
+      const minW = Math.min(...vals, state.profile.targetWeight) - 1;
+      const maxW = Math.max(...vals, state.profile.targetWeight) + 1;
+      const range = maxW - minW || 1;
+      const gx = (i) => hist.length <= 1 ? w / 2 : padX + (i / (hist.length - 1)) * (w - padX * 2);
+      const gy = (v) => h - padY - ((v - minW) / range) * (h - padY * 2);
+
+      const pts = hist.map((e, i) => `${gx(i)},${gy(e.weight)}`).join(" ");
+      const areaPts = hist.length > 1 ? `${gx(0)},${h - padY} ${pts} ${gx(hist.length - 1)},${h - padY}` : "";
+      const goalY = gy(state.profile.targetWeight);
+
+      document.getElementById("wt-chart-wrap").innerHTML = `
+        <svg viewBox="0 0 ${w} ${h}" style="width: 100%; height: auto; overflow: visible;">
+          <defs>
+            <linearGradient id="wtGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#059669" stop-opacity="0.25"/>
+              <stop offset="100%" stop-color="#059669" stop-opacity="0.0"/>
+            </linearGradient>
+          </defs>
+          <line x1="${padX}" y1="${goalY}" x2="${w - padX}" y2="${goalY}" stroke="var(--primary)" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.65"/>
+          <text x="${w - padX}" y="${goalY - 5}" text-anchor="end" fill="var(--primary)" font-size="9" font-weight="700">Goal ${state.profile.targetWeight}kg</text>
+          ${areaPts ? `<polygon points="${areaPts}" fill="url(#wtGrad)"/>` : ""}
+          ${hist.length > 1 ? `<polyline fill="none" stroke="var(--primary)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${pts}"/>` : ""}
+          ${hist.map((e, i) => {
+            const cx = gx(i), cy = gy(e.weight);
+            const lbl = e.date.slice(5);
+            return `
+              <circle cx="${cx}" cy="${cy}" r="4.2" fill="var(--primary)" stroke="var(--bg-card)" stroke-width="2"/>
+              <text x="${cx}" y="${cy - 9}" text-anchor="middle" fill="var(--text-primary)" font-size="9" font-weight="700">${e.weight}</text>
+              <text x="${cx}" y="${h - 4}" text-anchor="middle" fill="var(--text-muted)" font-size="8">${lbl}</text>
+            `;
+          }).join("")}
+        </svg>
+      `;
+
+      // Recent entries list (last 4)
+      const recent = hist.slice(-4).reverse();
+      document.getElementById("wt-recent-list").innerHTML = recent.map(e => `
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: 7px 10px; border-radius: 10px; background-color: var(--bg-subtle); font-size: 12px;">
+          <span class="tabular" style="font-weight: 700;">${e.date}</span>
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <span class="tabular" style="font-weight: 800; color: var(--primary);">${e.weight} kg</span>
+            <button onclick="deleteWeightEntry('${e.date}')" style="color: var(--rose); font-size: 14px; font-weight: 700;" aria-label="Delete entry">&times;</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function addWeightEntry() {
+      const val = parseFloat(document.getElementById("wt-input-val").value);
+      const dt = document.getElementById("wt-input-date").value || getLocalDateKey(0);
+      if (isNaN(val) || val < 30 || val > 250) return showToast("Enter valid weight in kg", "warn");
+      state.weightHistory = state.weightHistory.filter(e => e.date !== dt);
+      state.weightHistory.push({ date: dt, weight: val });
+      state.profile.weight = val;
+      document.getElementById("wt-input-val").value = "";
+      saveState();
+      renderProgress();
+      showToast(`Logged ${val} kg!`);
+    }
+
+    function deleteWeightEntry(dt) {
+      state.weightHistory = state.weightHistory.filter(e => e.date !== dt);
+      saveState();
+      renderProgress();
+      showToast("Weight entry removed", "info");
+    }
+
+    function renderConsistencyChart() {
+      const html = [];
+      for (let i = 6; i >= 0; i--) {
+        const key = getLocalDateKey(-i);
+        const d = state.days[key];
+        const dtObj = new Date(); dtObj.setDate(dtObj.getDate() - i);
+        const dayLbl = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"][dtObj.getDay()];
+
+        let calPct = 0, wkDone = false;
+        if (d) {
+          const cal = Object.values(d.meals || {}).filter(m => m.eaten).reduce((s, m) => s + Number(m.cal || 0), 0);
+          calPct = Math.min(100, Math.round((cal / (state.targets.cal || 1)) * 100));
+          wkDone = Object.values(d.workouts || {}).some(arr => arr.some(ex => ex.logs.some(l => l.done)));
+        }
+
+        html.push(`
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 5px;">
+            <div style="width: 100%; height: 52px; border-radius: 10px; background-color: var(--bg-subtle); display: flex; align-items: flex-end; overflow: hidden; padding: 3px;">
+              <div style="width: 100%; height: ${Math.max(8, calPct)}%; border-radius: 7px; background-color: ${calPct >= 70 ? "var(--primary)" : "var(--border-strong)"};"></div>
+            </div>
+            <div style="width: 8px; height: 8px; border-radius: 999px; background-color: ${wkDone ? "var(--blue)" : "var(--border-strong)"};" title="${wkDone ? "Workout logged" : "No workout"}"></div>
+            <span style="font-size: 10px; font-weight: 700; color: var(--text-secondary);">${dayLbl}</span>
+          </div>
+        `);
+      }
+      document.getElementById("consistency-chart").innerHTML = html.join("");
+    }
+
+    function saveApiKey() {
+      state.apiKey = document.getElementById("api-key-input").value.trim();
+      saveState();
+      showToast("API key saved locally!");
+    }
+
+    function exportBackup() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `vegfit-pro-backup-${getLocalDateKey(0)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("JSON Backup exported!");
+    }
+
+    function importBackup(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (!parsed || parsed.version !== 2) throw new Error("Invalid schema");
+          state = parsed;
+          saveState();
+          applyTheme(state.theme || "light");
+          renderAll();
+          showToast("Backup restored successfully!");
+        } catch {
+          showToast("Invalid VegFit Pro backup file", "warn");
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = "";
+    }
+
+    function openConfirmResetModal() {
+      openModal({
+        badge: "CONFIRM RESET",
+        title: "Reset Today's Logs?",
+        bodyHTML: `<p class="card-sub">This will clear today's eaten meals, water intake, and logged workout sets. Your profile, targets, and weight history will remain safe.</p>`,
+        footHTML: `
+          <button class="btn btn-subtle btn-sm" onclick="closeModal()">Cancel</button>
+          <button class="btn btn-danger btn-sm" onclick="confirmResetToday()">Yes, Reset Today</button>
+        `
+      });
+    }
+
+    function confirmResetToday() {
+      delete state.days[getLocalDateKey(0)];
+      saveState();
+      closeModal();
+      renderAll();
+      showToast("Today's logs reset!", "info");
+    }
+
+    /* =======================================================================
+       11. MASTER RENDER & BOOTSTRAP
+       ======================================================================= */
+    function renderAll() {
+      renderHeader();
+      renderToday();
+      renderDiet();
+      renderWorkout();
+      renderProgress();
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      applyTheme(state.theme || "light");
+      getTodayData();
+      renderTimer();
+      renderAll();
+    });
+  </script>
+</body>
+</html>
